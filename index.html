@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="برش و تحکیم">
 <meta name="theme-color" content="#14305f">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <title>ثبت آزمایش برش و تحکیم</title>
 <style>
 :root{--navy:#14305f;--gold:#c9a24a;--pri:#14305f;--pri2:#c9a24a;--bg:#eef2f8;--card:#fff;--ink:#16202e;--mut:#5d6b80;--line:#cfd8e6;--soft:#e4eaf4;--danger:#b3261e}
@@ -168,7 +168,7 @@ const yearOf=p=>String(p.date||'').slice(0,4);
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 function ask(msg,ok='بله، حذف شود'){return new Promise(res=>{const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box"><p>${esc(msg)}</p><div class="row"><button class="btn red" id="y">${esc(ok)}</button><button class="btn alt" id="n">انصراف</button></div></div>`;document.body.appendChild(m);m.querySelector('#y').onclick=()=>{m.remove();res(true)};m.querySelector('#n').onclick=()=>{m.remove();res(false)}})}
 function setTheme(t){document.body.className='th-'+t}
-function head(title,back,extra=''){return `<header class="top">${back?`<button onclick="location.hash='${back}'">‹ بازگشت</button>`:`<img src="icons/icon-192.png" alt="">`}<h1>${esc(title)}</h1>${extra}</header>`}
+function head(title,back,extra=''){return `<header class="top">${back?`<button onclick="location.hash='${back}'">‹ بازگشت</button>`:`<img src="icon-192.png" alt="">`}<h1>${esc(title)}</h1>${extra}</header>`}
 
 let cur=null,curSave=()=>save();
 function setPath(o,path,v){const ks=path.split('.');for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=v}
