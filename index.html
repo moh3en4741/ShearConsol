@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="برش و تحکیم">
+<meta name="theme-color" content="#14305f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>ثبت آزمایش برش و تحکیم</title>
+<style>
+:root{--navy:#14305f;--gold:#c9a24a;--pri:#14305f;--pri2:#c9a24a;--bg:#eef2f8;--card:#fff;--ink:#16202e;--mut:#5d6b80;--line:#cfd8e6;--soft:#e4eaf4;--danger:#b3261e}
+body.th-shear{--pri:#5a3b27;--pri2:#8a8782;--bg:#f4ecdb;--card:#fffaf0;--ink:#2a231c;--mut:#7a6d5c;--line:#d3c4a4;--soft:#eadfc7}
+body.th-consol{--pri:#1b78b5;--pri2:#78c2ec;--bg:#e9f6fd;--card:#fff;--ink:#0f2a43;--mut:#4f6f88;--line:#bddcf0;--soft:#d9eefa}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"SF Arabic","Geeza Pro","Vazirmatn",Tahoma,sans-serif;font-size:16px;line-height:1.5}
+body{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+header.top{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px #0003}
+header.top h1{font-size:17px;margin:0;flex:1;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+header.top button{background:#ffffff26;color:#fff;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:14px}
+header.top img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+main{padding:12px 12px 90px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:15px;color:var(--pri)}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:60px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri2);border-color:var(--pri)}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.btn{display:inline-block;border:0;border-radius:12px;padding:11px 16px;font:inherit;font-size:15px;font-weight:700;background:var(--pri);color:#fff;text-align:center}
+.btn.alt{background:var(--soft);color:var(--pri)}
+.btn.red{background:#fbe4e2;color:var(--danger)}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:9px}
+.btn.block{display:block;width:100%}
+.fab{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:16px;right:16px;max-width:728px;margin:0 auto;box-shadow:0 4px 14px #0004;z-index:15}
+.big{display:flex;align-items:center;gap:12px;border-radius:16px;overflow:hidden;margin-bottom:12px;border:2px solid var(--line);text-decoration:none;color:inherit}
+.big img{width:46%;max-width:210px;aspect-ratio:3/2;object-fit:cover;display:block}
+.big .t{flex:1;padding:8px 6px}.big .t b{font-size:19px;display:block}.big .t span{font-size:13px;opacity:.85}
+.big.shear{background:linear-gradient(135deg,#f5ead2,#d9d6d1);border-color:#8a6a4c;color:#4a2f1d}
+.big.consol{background:linear-gradient(135deg,#fff,#cfeafb);border-color:#4aa3d8;color:#0e3a5e}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:inherit}
+.item .m{flex:1;min-width:0}.item .m b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item .m small{color:var(--mut)}
+.tag{display:inline-block;background:var(--soft);color:var(--pri);border-radius:8px;padding:1px 8px;font-size:12px;margin-inline-start:4px}
+.empty{text-align:center;color:var(--mut);padding:28px 10px}
+.rowx{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.rowx input{flex:1}
+.rowx .n{width:22px;color:var(--mut);font-size:13px;text-align:center}
+.xs{width:34px;height:38px;border:0;border-radius:9px;background:#fbe4e2;color:var(--danger);font-size:18px;flex:none}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.grid{border-collapse:collapse;min-width:100%}
+table.grid th,table.grid td{border:1px solid var(--line);padding:2px;text-align:center;background:#fff}
+table.grid th{background:var(--soft);font-size:12px;color:var(--pri)}
+table.grid input,table.grid select{width:70px;padding:6px 3px;font-size:14px;text-align:center;border-radius:6px}
+table.grid td.tm input{width:64px;background:var(--soft);font-weight:700}
+.ltr{direction:ltr;text-align:left}
+.modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}
+.modal .box{background:#fff;color:#16202e;border-radius:16px;padding:18px;max-width:340px;width:100%}
+.modal .box p{margin:0 0 14px;font-size:16px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#222c;color:#fff;padding:9px 16px;border-radius:20px;z-index:98;font-size:14px}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
+
+/* ---------- Draft (print) ---------- */
+.dtool{position:sticky;top:0;z-index:20;background:var(--pri);padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;display:flex;gap:8px}
+.dtool .btn{flex:1}
+.paper{overflow-x:auto;background:#fff;color:#4a4a4a;width:100%;max-width:794px;margin:10px auto;padding:14px 16px;font-size:11px;border:1px solid #bbb;direction:rtl}
+.paper h2{margin:0;text-align:center;font-size:16px}
+.paper h3{margin:0;text-align:center;font-size:12.5px;font-weight:600}
+.paper table{width:100%;border-collapse:collapse;margin-top:6px}
+.paper th,.paper td{border:1px solid var(--pc);padding:2.5px 4px;text-align:center;font-size:10.5px}
+.paper th{background:var(--pl);font-weight:700}
+.paper td.k{background:var(--pl);font-weight:700;width:16%}
+.paper td.v{width:17%}
+.paper .band{height:6px;background:var(--pc);border-radius:3px;margin-bottom:6px}
+.paper .sec{background:var(--pc);color:#fff;font-weight:700;padding:2px 8px;margin-top:8px;font-size:11px;border-radius:3px}
+.paper .sig{display:flex;gap:8px;margin-top:14px}
+.paper .sig div{flex:1;border:1px solid var(--pc);border-radius:4px;height:62px;padding:3px 6px;font-size:10.5px}
+.paper .sig b{display:block}
+.paper .lat{font-size:9px;direction:ltr;unicode-bidi:embed}
+.paper svg{display:block;margin:6px auto 0;max-width:100%;height:auto}
+.paper.pshear{--pc:#6b4a33;--pl:#f1e8d6}
+.paper.pconsol{--pc:#1b78b5;--pl:#e3f3fc}
+.paper.preport{--pc:#14305f;--pl:#e4eaf4}
+.paper table.rd th,.paper table.rd td{font-size:9.5px;padding:1.5px 2px}
+@page{size:A4;margin:9mm}
+@media print{
+  html,body{background:#fff!important}
+  .noprint{display:none!important}
+  .paper{overflow:visible;border:0;margin:0;padding:0;max-width:none;width:100%}
+  .paper+.paper{page-break-before:always;break-before:page}
+  main{padding:0;max-width:none}
+}
+
+.banner{background:var(--soft);color:var(--pri);border:1px dashed var(--pri);border-radius:12px;padding:8px 12px;margin-bottom:12px;font-size:13px}
+.sym{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;color:var(--pri)}
+.res{border:2px solid var(--pri)}
+.out{flex:1;background:var(--soft);border-radius:10px;padding:6px 8px;text-align:center}
+.out small{display:block;color:var(--mut);font-size:12px}.out b{font-size:20px}
+.paper .ctl{border:1px dashed #b3261e;color:#b3261e;text-align:center;font-size:10.5px;padding:2px;margin-top:4px}
+
+.row{align-items:flex-end}
+.ic{width:68px;height:46px;object-fit:cover;border-radius:10px;flex:none}.ic.sm{width:46px;height:32px;border-radius:8px}
+.u{font-size:.78em;opacity:.85}
+.bhw{display:flex;align-items:center;gap:6px;direction:ltr}.row>.bhcol{flex:.45}.bhw span{font-weight:700;background:var(--soft);color:var(--pri);padding:9px 10px;border-radius:10px}.bhw input{flex:1}
+.rowx.hdr{margin-bottom:2px}.rowx.hdr span{flex:1;text-align:center;font-size:13px;color:var(--mut)}.rowx.hdr .n{flex:none}
+.rowx input{text-align:center}
+.paper{font-size:10px;padding:10px 12px}
+.paper h2{font-size:14px}.paper h3{font-size:11px;margin-top:1px}
+.paper table{margin-top:3px;table-layout:auto}
+.paper th,.paper td{padding:1.5px 3px;font-size:9.5px}
+.paper table.rd th,.paper table.rd td{font-size:8.5px;padding:1px 2px}
+.paper .u{font-size:.8em}
+.paper .top3{display:flex;align-items:center}.paper .top3 h2{flex:1}.paper .top3 .pd{width:120px;font-size:9.5px}
+.paper .bigv{font-size:12px;font-weight:700}
+.paper .sec{margin-top:5px;padding:1px 6px;font-size:10px}
+.paper .pk{font-weight:700;background:#f4dcd6}
+.paper .hint2{font-size:9px;margin-top:2px;color:#444}
+.paper .warn{font-size:9px;color:#b3261e;margin-top:3px}
+.paper .gwrap svg{max-width:68%;margin:4px auto 0;display:block}
+.paper .sig div{height:48px}
+.paper table.resT td{font-size:10px}
+.paper table.info td.k{width:auto}
+.paper table.hd td.k,.paper table.hd td.v{width:auto}
+.paper .ctl{font-size:9px}
+.paper th,.paper h2,.paper h3,.paper .bigv{color:#3a3a3a}
+.paper b{color:#3a3a3a}
+.paper td.k{white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* =================== helpers =================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P2E=s=>String(s==null?'':s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.').replace(/٬/g,'');
+const num=s=>{const v=parseFloat(P2E(s));return isFinite(v)?v:null};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function g2j(gy,gm,gd){const t=[0,31,59,90,120,151,181,212,243,273,304,334];let jy=gm>2?gy+1:gy;let days=355666+365*gy+Math.floor((jy+3)/4)-Math.floor((jy+99)/100)+Math.floor((jy+399)/400)+gd+t[gm-1];jy=-1595+33*Math.floor(days/12053);days%=12053;jy+=4*Math.floor(days/1461);days%=1461;if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365}const jm=days<186?1+Math.floor(days/31):7+Math.floor((days-186)/30);const jd=1+(days<186?days%31:(days-186)%30);return[jy,jm,jd]}
+function today(){const d=new Date(),j=g2j(d.getFullYear(),d.getMonth()+1,d.getDate());return j[0]+'/'+String(j[1]).padStart(2,'0')+'/'+String(j[2]).padStart(2,'0')}
+
+/* =================== data =================== */
+const COMPANIES=['تحلیل پی رابین کاوان بجنورد','مهندسین مشاور خاک و سازه پارتازما','شهریار جوان مفخم','آروند سپهر آفاق گام','آماد راه فراز','ژرف پژوهان زمین ساخت','نظارت سازه اترک','صدرا خاک آزمون تیوان','ساروج گستر خراسان','سازه آزمون استوارسازان شاخص سالوک','شالود گستر بجنورد'];
+const MOLDS=['30x30x15','10x10x2','6x6x2'];
+const MOLD_SPEED={'30x30x15':'0.9','10x10x2':'0.6','6x6x2':'0.5'};
+const MOLD_L={'30x30x15':30,'10x10x2':10,'6x6x2':6};
+const MOLD_H={'30x30x15':15,'10x10x2':2,'6x6x2':2};
+const STD_TIMES=['0','6 s','15 s','30 s','1 min','2 min','4 min','8 min','15 min','30 min','1 h','2 h','4 h','8 h','24 h'];
+const ICO_S='data:image/jpeg;base64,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',ICO_C='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCADIASwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3JasIMiokWrCCuhmaFC8U8LTwvFOC1FyhgFOAp22quo6pY6Pai4v7hbeInaCwJyfTAqRlnbS4NY+oeMPD+lNi+1OK3HmeSWYHar4ztJxgHHrW0MEAg5B5BpXAbijFOxRigBMUtLijFAHOeLPGUHhM2omtJLn7SGI2MFxtx6/WszQviZaa5rVtpsenTRPcMVDtICBgE/0rmfjncfZ5dE5+8Jv/AGWuP+Gt4ZfiNpCZ6yN/6A1fQUMFQng3Vkves+va55lSvVVfkT00PoDV9a03QLA3uq3sVnbBgvmSHAyeg+tYH/C0/A//AEMln+bf4Vz3x5mSDwZps0kSzJHqUbNGwyGAViQfrXjcsfgoowM8jmAlEKEx+aMbgTx3JZc9to/HzKOHjUhzSv8AI651XGVkfQv/AAtPwP8A9DLZ/m3+FL/wtTwP/wBDLZ/m3+FfOMy+F7mwUxtDbyiNW2eY4AJjj3EnaSWDb8L0NOnj8MQ3ljDaXEMsBeXzpJAxC5iAXnGcbhnvjNbfU6fmR7eXkfRg+KngfP8AyMtl+bf4VoaP458M+IL/AOxaVrVrd3O0sIkY7iB1IyK+XrDTvCojt0vdRUyYAldHfDHo38PGOCvqM59K7L4YDRovib4eh0l0lZUujLJkl2BiXbuyBg5DcDIFRUwsIxbVyo1pN2dj6OooorzTqCkzRmorqZre0lmWJ5mjQsI0GWcgZ2j3NMCQ0Vy/gHxBqniPwjBf6tpz2V6ZJEdCMBsMQCvtjj6g10m9/wDnmf8AvoU2raCuPNJim73/AOeZ/MUm9/8AnmfzFADyOKYRQWf/AJ5/+PCk3P8A88/1FMBCKQilJfOPL/UUmX/55/qKYDcUmKd85H+r/wDHhSEP08v/AMeFMRGRUTCrBWT/AJ5/+PCozHKekf8A48KpCIGFKvQ/WnOjpjeuM8ZzmkUcH61dyQVanjFMUVMgxUsaJFFPC0iih5EiXdI6oPVjgVkWOxXF/FBQfDURx0lP/oBrprvW9Os7SS4ku4mWMZIRwzHnHAz71598RvGeiz6KLUXBWdZG4ZcDheefbNK40jjfiYN+n6iP+o1KP/IIr36Af6NF/uL/ACr59+Isqy6VqLowKnXJCD6jyRX0HB/x6xf7i/yqYjkONJSmkqiQoKgqQQCDwRSjrXmd58XT/wAJhceH7PSgHt5TG080nBwcZCj/ABoA434r/Du70SVta0x57jSicyRM5c2pPpn+D+Vcl4G8Kap4x11baxd7eGLDT3QyBCvse7HsK+k9Wv5tO8Mz3lykF0THkx7CqMCOhBJrj/hvr0FzpF9a6XpNrpMVvvmCJlwzdSTnB/WvShmc4UvZ9e5yywilPm6HWjwZob+GotBurFbyxiIbbcEuzMP4yeuazv8AhVXgf/oW7P8A8e/xriYfjbqKNfGfSLWRbPJbZIyFh7da9Q8N65H4l8N2OswwvBHeR+YI3IJXnGMj6V56qS6M6XBdUYn/AAqnwNn/AJFuz/8AHv8AGj/hVPgb/oW7T/x7/Guvop+0n/M/vFyR7HIf8Kp8Df8AQt2f/j3+NX9G8CeGPD+oC+0rRba0ugpUSoCWAPXGTxW/S0Oc3u2HLHsLWafEOjDUPsJ1ay+152+T5678+mM9fatHNeY3F7/xVpt45YBpDOubA2zeYoGNyCDy+STu+fOOQc8cylcps9B1fUl0jTXvHhkmRGVSseMgFgM8kcDOap2niKK81W6sktZg1uJCjEjE3lttfAzkYYgc9a07m2gvLZoLiISRPjKN0ODkfqKrWOi6dp13Jc2tqsc0oCu+SSR+J/E+p5NJWsByPgbxZCng+3Oo6bqGmhXlG+S3d0x5jH7yg4645x0NdnZ6hZ6jb+fZXUN1F/ficMP0rK8HZ/4RS0O453y/+jXqv4l8DaX4lhG9ptPuBIshubMiORsHoxxyPr6Vo+Vy7Eq6Xc6Wjua57+1L/QSE1wi4ss4GowpgJ6ecn8P+8Pl9dtbVrdW99AtxaXMdxC/SSJwyntwRxUNWHe5OehoHQUhHHU0gztHzGkMU/eH40UhHzDk96AOepoAF+6KO4pFX5RyaUqcj5jTAU00dKdt/2jTQuR9496AILoZVP97+hqJRxU1wv3OSfm/oaYq8VotiHuKo5p7yRwQvNNIsccYLMzHAUetCivN/iH4nunvIdE0lRNeSyeVBH1DSD70jD+6nb/a/CpkykrlvxP8AEpLKZbKxjne5lH7q3gTdcSj1weI1925+lc9HpfjnXmSae7tNFjf7oKG6n5I6s3H8QNdR4R8D2+j2TyGR3v5/nnvH+Z3f1B9jjjtggjFdlbwLDGgKIHAG4qOM+3tUWKueUQ+C9daa4U+L7tpYAvmF7OIqNy7gMAZ9qzdZ8D6jcWzxahY2er25zuuLIG3nHUZ2/wAXQ9+3SvSdOGuR+IUM1vthl3/apgiqJNpkCHqSCFEQAHXLZ6VranaxSWwLyJbxK2ZG6Er0KjHc8D6E460rILnz/wCJrV4vA8qRSy3YS9Nw7MmGRfLCfN+I6/nivpSDm1i/3F/lXCeIfDwuI3cRhZWByFX/AFwxzkeuPwxgZNbfgzW31LTXtLo/6ZZ4Rv8AaX+Fv6fr3pbDep0RpKDSVZI4feFfNEo/4vZqhH/Pdj/48a+lx1FfM0rbvjhqY7ec/wDM0nsxrc938Xn/AIoSU/8ATEfyrz74QthNYXr+5Y13vjA48ASf9cR/KuC+EmCurcdYG/lWZS2PNNu6LxIfRGx+dfQfws/5JZoH/Xt/7Ma8BXAtvEZHeNs/nXvnwrJPwq0D/r2/9mNOASOuzSUZpM1oQLS5puaXNIBa4iXxXet49i063vrd7eSZFSFfLZHhKZZ9+7cHDZAUDsPXI7cGvM5VurL4lLb/AOny20t8jq0kgVAdinCqsXKDPTeOhz05qKvclnpeaAeRXO+LLbWLgWf9leflS2fKlEe1/l2M3I3IMNkc9Rwah8PQ64PFWp3OoJcpZTcwJLICqfMMAAMecdcBcdPm60W0uO5c8G/8inaf78v/AKNets9KwvB2R4UtOn3pf/Rr1tknHUUNaghJYo54XhlUPHIpRlPQgjBFcvZ6P/wg0O3RbeSXRQd0tkpLyQE9ZIyeWHqh57j0PU5PtSZO89OgoTtoDVxttdQXtpHc20qzQSruR0OQwNSDoK5C60bUtB8TTa9p1zJNpLoftOkxLxuP3pkHQt0JUYzz369RZ3cN9ZQ3VrKk0EqhkdeQwpuKWqEn0ZPn5h+NL3pnO4dKXJ9qVihU+4KD94U1C20dKUlsjpSsA7NIv3fzpMt7UilsduposAyfrH/vf0NIKJc7o84xu/oaUCrWxLK2o3RsdLubpRlooyVHq3b9cV5V4K06XxD4j1XWvNMeyT7DbSbA+1V5dsEEEFs5zjp1FekeKnaPwxdMvX5f/QhXG/CxI7XwxDujdnFzcFisZcljI3facfmKh7lLY27nXdbsBdW/2FZ5LYxqsiW8uJBn5scnJI5HPHQmusB4pPxqtqep2WjaZPqOo3MdraWyF5ZZDgKP89qAJL2+tdNsZr29njtraBC8kshwqKO5rmbe71HX7CfXhbNFbxRtJptlKpzIQDiSQDncey9gfUnHD6Vqt78W/F9jLPZ3aeEbYvcxo0eyOeRTiMv3bucdAa9jVQqhQAAOgFG4HPPPqOr3N5bqPskNsyMkvkMWcYPALcbsjP3WAGOp6YsU50Px9YyDK2+o5icHjk+v4n9K7mWURRM7KzAdlUsfyFeSfE7WU0n+zrmOPE1okl1tYbfu5IGMDqR6UmNHspoFeQ638YL+Pw5p2qaZBa/6YBuEilthxyOorQ8DeNNd8VJM93cRwiPGBBCozn6g0lJD5WenDrXy/r1w3h34q6rqup2d7DaC4fDi3Y7/AJjgjjke9eq694y1rSdTaCGdWQdPMQE/piur0+1g8Y+EoV1qMXCSNuZFJQZB46UcyegWa1OG1D4p6H4j8DTJp9hrVwI4wHKWTYXjqTnFcT4E+JeieHrXVJbiz1aWMxlCYrXcEzx8xzxXskmn2nh3TpdJ0uEW9ntwY8ls5HPJOa83mSPSrW/0+ygjitb4YnTBO/8AHPH4VlfUu2h5nZeI7S/Gr29tDeSTXkZMSLbsxIJ74r6X+GdvcWfwy0K3uoJLeZLbDRyqVZfmJ5B5FeV+CIE0LxELiwiW3kaLyGZcn5M5xyT3r1q71W4gs2lE7ZxkE4P9KtNIlps6EmjNeGap8VfElqx8i5h6/wAUKmq2lfGLxXd3627tp7A9zb4P6NVcyJ5We955pQea8ff4t61aXYimsrKZT3AZD/M10138Rjp2irqVzp2+I/eEb4I+mapNMLNHeA/NXmGgaVZWni6CQ+I/D99IJSPJWRjM8hdm348wgy4OMlei8V3XhvX7fxNoNvqttFLFFNkBJMbhg4PSuMkjkHxEiWREjtzeRSTeUWMYudgCrv8AK4JXb8u4A598Go9SGejUo+8PrWF4k8RNoP2fbbpN5geR90mzCJtyF4OWO4YHsaTRvEq6rr9/p4hES2rMI3LEmUK21m6YxnHelbQdxfBx/wCKTtP96X/0a9bnasLweceFbX5T9+X/ANGvW0W46GmwQ7vSfxn6Cjd/smmhjvPynoKVgH9jXItot54c8SXfiCynnutOuVH2jTIxxF03SxgcFsjJGMnJ6niusLcH5TQGwB8pqk2hNXIbO+tNRgS4s7mK4iYcNGwYdM8+h9qsd65SDwz/AMIxfXWoeG7cn7bKZruykfiZic7kY/cbk8fdPt1rZ0/XbHUQVik8qdW2PbzfJKjehU8/0Pam0lsJPuaK/dFKeopit8o4NLuOfumpKHU1Tx+dG7/ZNIGOPunqaAGynmP/AHv6GlBpkjZaPgj5v6GnKeKYirrNq97od3bxDMjxnYPVhyB+YFcF4Du0ijngTnEn2hMjnBADY4z6Ht97k16SDXlHjSxvvCHiVNYsFU2dzLuQEfKHP34m9A3JU+v0AMPR3KXY76911LTW9P09YhKL3P7wSD5fTA/i9T6DmsD4jfDxfiDDpkE2qXFra2c/mS2y8x3A9x6jsfc1reFbzSdR0kXemEuWbMzSndMJMc+YTzux+GMY4xWlql7LYac9xBb/AGmUMiLHkjJZguSQDgDOTx0FAEmn2FtpenwWVnEsNvAgREUYAAp97dCx065uyjSCCJpCq9WwM4/SuRXxrqzID/wjbjChnzM3GUL4HycnC47ckCuyyKAM621VdQ0RLpUUPMWj2K+8ZBIOCByOM5x0IOK+e/jfrkRW+SEptwmnQ7MYYKd0h498j8q9Y8deILDQ5Xj01hFrMseyR42CrEmOGcdNwH3c8jr04PhGreEdW8ZxW+o6dY3r6UoK27pbs4fBIZsj1INJ3eiGu5m6DPM/hS2gdiy+YWAPbA/+vXtfwfixaXbcn7ufbrXlNt4Z1XTrWOB9Pu8RZGTbuv8ASum0DxrrXhKOWO20mNw+N3nRuDx9MVPIyro7bxjGW1xjtGMjk16R4NXb4Zt+Mda+e9S+IuqaldGefTbZW9F3gfzrR0/46a/pVqttHo9vJGnT925P57qXK0Ddz2zXYwZZW9q8x1OMi5c44rn4/jl4i1u8mtovD0EkqxtIdivkAZ5I3e1cw3xW1m+fe+iWuTJ5fylsZwTj73tWb3LR6FoUe7WIsqcbq9F1JF/s5xxnb618/wCn/EzUI2hu4dHRSQGBZWIP69K6KT4wa/cwbG06wAP+y+f/AEKtFTbRLaOd11T5j87uaq6BH/xOI8e9SXOozagxZ7PaWP8AyzzUmnwXdvdLPBp1xIR0Gw8/pVezkLmRqaig/tVB7113ioBPh5kcfL/SuB13Ur7SrVtWvtEvFgRwCdjKvPTJIrTk8cP4u0i30Sx0K8M852RkOrDOB+P8QpJOMtQbutD2X4UDHw4076v/AOhGqVjompyeNo9RisJJbJZi0s+q7VlGMgNEqH5iOgMi5x3rX+Hel3+i+BbKx1KD7PdRly0e4NgFjjke1dNWt9TOxFcWltd+X9ot4pvLbenmIG2t6jPQ+9JbWNpazGS3tYIXcKrNHGFLAcAEj0pl3qNnp5iF5dRW/nP5cfmNje3oKkiu7eS9e1SaNp4QrSRhssgbO0kds4P5UgMjwd/yKlr/AL0v/o16226Vh+D2A8KWuT/FL/6NetpnXb1/SmIf2po++foKTzF9aQOu489h2pgPPQ0DgCmmRcHn9KQSLgc0gHN94Vi694R0nxJeWV3fxSi5sGLwTQyGN0P1HXBAIrYMi7xz69qXzF9f0pptO6B2e5z15B4o03T5n0y8ttXdEJjgvY/LkY9h5iEA/iB9adY63raWFu2reG7lLkoDL9kljlQNjnALA/zrdWRdo5/SgyJkfN+lO/dE27M5tPH2nf29LpU1hq1tLHCJi8lk5XBOMfKCfxxipbzx14e0+xmu7m+eOKEFmzBID+AK10HmKP4sVHIYp4WimCyxuCGR13Aj0IPWn7vYNe5BbX1vqWn2l9aP5lvcqJY2wRlSuQcGrCnio22KsaRgBV4AAwAMU4GkMkU0y8srXUrCWyvYEuLaZdskbjIYUA1IrUmhpnkureA/EnhPUX1PwvczXduP4UINwi/3WU8Sr+vtnmn2PxburZTHrWjOGjO15It0RH1Rxwf+BV60DXGfFuJ7r4e3VtHaG6a5ljhO1SxQFsluOeMVm01sWnfcxW+M2iCMkWOobuwYIB+e41z2v/FHxFcaXPc2Wk3GmWEakvcBGdsY7OQAPwGfeuF8T6BB4d+I2n3Kr59t/aduIgFdIyAqk43EjG7r9K91+L0H2j4b6hD90bW6cY+VqlNsbSR8069dX2qeCrjU2MkVtJcRxZLHdLuDNlj36f8A66+lvg5D9l+EehRYxtjfj/to1eQ/EewjtvB97BDEqRxXFiAqjAA+zV7T8Mhj4b6QMYwjf+htSh1HI6vcfU0hO7rz9aSo5po7eF5ppFjijBZmY4CgdSa1sZ3FMMTdYoz9VFJ9ktWPzW0B+sY/wrnpfiH4SiCE6/ZnfgqEYsWB9ABk1et/FGl3MyxwSXErsNwC2svT1+7S0GeS+A9JQfE3xY6LgCC4TH+8zVwmk6Oq28b9jrSp+HlvXqPhCC/0jxz4mvNT0+6tLS4WTyppUCqRkkd8jOeM1xFgX+zrbxW0kk41YXGxWTOzYwz971PSsXuaI9m+H1haR/DnQQbaAn7InJjBJrpBbW69IIh9EFcdoHiHT/CfgrRrHxDK2m3cVqqvHLE3ykdRkAg/ga04fHnhu4Mflaor+apdMRSfMB1I+XpXQrGTudAERfuoo+gAp2SO9UtO1Sx1iyW8067iu7ZiQJImypI61azVEnAfHKL7R8KL6M5P72NvyOa4P4aaYLabwxcNjdPO8n6wYr0n4tIH+G9+CM/Mn8643wagi/4Q4d8DPtkQVjL4kaR2Pa6KbmlrSxJka/4fGueQftTW/lq8b4QNvRtpYc9D8o5+tN0nw7HpWt3mqfbJ55r1VEwfG3cCTuHcdcAZOAMVs5oov0Ecro7+ItI0tLA+H0n8p5MSLfIocF2YHBHHBq6dU8Q4/wCRZX/wYR/4Vu0lMDE/tXxB/wBCyv8A4MI/8KT+1fEOf+RZX/wYR/4VuUUgMI6r4hx/yLA/8GEf+FH9r68Cqnw2gY9B/aMeT+lblYeu29//AGvo9/ZWX20WjTeZGJVjOHTaCC3HWmIU6r4gyP8AimR/4MI/8KP7W8Qf9CyP/BhH/hXFa4vivTLHzLm5u0jkl2SlbotvbEp3oVxsUAx4XIyQBg997UdO13UItL+xz3kdv9mhBY3BhkjcOpdpQDlspkYBODn1zVcormomr68UBXw2rD1Goxn+lB1bX8j/AIpof+DCP/CtaC3hs7dLe3jEUMYwqDoKcaSGY/8AbGvf9C0P/A+P/Cm/2zrvfw2P/A+P/Ctc0w1VkK5zeg+IfEupeINQtNT8Niw0+BysN39oB38Djb/Fz/EOK6cHrUROKVTwfrVWJJA1PVqrBqer0mgTLatxWF43vGsPB99fCMyrar5rIDgsB6e9a6tVLX08/wAM6nCRnzLWVfzQis5RNEzw7xDd3HjPxn4f8Ow2f2G5F553mSyBkIEayEfLz0Pp1r2H4jRLP4C1Yt/DbyOPrsavKfAejQWPx4h2AnybKTBPr5EI/wDZjXrPj3B8C6vn/n1l/wDQDWMdjSW55P8AEVox4U13efmR7XaPcW4r0X4b6gU+Dmm6gqbilrLKFJ64Zzj9K8t+Kdwtv4a1z1a6gT/yWFeg/DLc/wCz/pgQMzHT5cADJJy9FPdhPYxk+K3iG68L2usLb6dai6lKLG0TvgDvncM9+3aqNr8RPEXiG4m0u5a2jt5h5bvFEAcHg4zmsKx1bRIfBPh7T769tILuzuj58M8gWSMZz8ynp+NQWGp6TD4nuJxqFmkXnZBM6BcZ7HNW27XFZXNVvh5pVpqlkRdXzvsCglkAAHttr2LSPC76ZdpejUpJSI9uwxKoxXnEviPRZtSs5V1fT2SNSGYXKYXnuc16fF4u8OPaK6a/pjKFAyLpMdPrWZTOY8T3LXCXJlD4kQoyqQBj8q8wtLOwtL/zILe43qd3zSrjj/gFd/r2r6PLBMy6rYueSNtyhJ+nNcNFf6bLcuUvrUjB5Eyn8+am5R22q6NB4+0eG51S6uIREpCpBsH6lfavML/V5tDu4IbRZUNijW8ZkZWypJzkbRzXp+g+INDtvDpik1jT0l/utcpn+deP+JLm2n1aZopYmzJ1EikdfrQB2XhzxHrHheytNG025i+yndJm4gDtk8nkEV0l54/8Rafov9oH+z7jkjy/s7LnAJ6h/auSj1bRF+yg6jYmcRtuHnrlePrxSax4g0WXwvHaxarZyXBZ8QpMrMcow6A1fM7k8qsdT4z8USa38AU164t0he5aIvEhJAy+OCareGdv2zwltOVCrg/8Bt6yPFcU9t+ynaxXEMkEqmANG6lWU+d6GrvgyRpD4Sc8dvrxBVT+JEx2Z7ZmjNR7qM1rYzuS5pM1HupN1FguSk0m6o93vSF6dguS7qM1Fupd3vRYLkuaM1FuoLZpWC5IXx0pjNTC1MLVSQrkhNNLVGXpheqsK5IWppamb+KaXppCuKzUiPwfrUMsqouWNQx3JIJ6c1fK2iHLUsiSpFfiqYenq/vT5RJl0PUd+d+lXS+sTD9KiEnvUd9LjTLn/rk38qzlEtSPNPDB2/HmTI/5dJR/5Bt673x+/wDxQer4/wCfWX/0A15/4dOPjtMR0+zS/wDom3ru/HTg+CNU/wCvaT/0A1zRXuNm8n7yPH/iygfw/rH+zqMI/wDJavVvg+Nnwj8PKO0B/wDQ2ry34nqG0DXBn/mKxD/yXr0/4TPt+FOgKe0B/wDQ2qaOraKqaJM49NIsb3WddluLaKdptRkjYOgOV+Xg/iK891bwpYSaZpE5t4zuhQbdoHrXpdgwGtalk4DapJ/MVjjRLdrXbMJAbdztLSHYoOccdgPTpWmIxcMKlzq97ioYeWIb5XaxowfD3TLvw1KPsJ8zY2AjkVf0v4d2kXwn1DTzDMryzF1UMMg8YwccVhx22oRMhk1y7VVf7scrhWU/wgZwT710Vlquo2uitAl7JIrOSrOocAE8ZA7158s1pSfwnYsvqRXxHnWrfCW4OnSXHkzs+Mgs6/4VzVh8Mrya4KfZnAAyfmWvTL7xFq0zTQSBREqriJYwWc8kkE9ev6VlNqF/FYvNsMcw6IoUvyf4sY6ULM6P8g/qFT+Yu6T8Kbc+DUS5hnD7mYhZFHr7V5xpvg61WO+8yMh4gNuHPBz7V2s+saxAIbP+3rsgEuY4pMDaw5LAdAD0561iXF9bafbGWSe4uDIRIxaY4bngcdR/U1pHM6V9YkvL6lviNqz8J6RY+LkEdkv/AB6ytliW58s+tRnRdOt/C0E8NlDFKiRSblQA5IXJ+prKS5nupGvDd3ETiJhlZmB5UjGSfSujuMN4NQRZJ8i3G3+L7q13UMVDEKSirWscdbDSotOTvc7f42jzfhDfgjJ3wH/x8Vz/AITTy5vCgb+HgD8IK6X4s24u/htc2kl5a2IkeEmW6k2KAGBPqSfYA5rD0Z9NhuNAEd1dXLwyAJ5VrhJTiHoWYEDgc471nP40OHwM6vxx8RbPwVLZW8ljcX93e5McUJA4Bx1Pck4ArlZvjulvdm1m8LXsc4x+7M655GR2rD+Ms8lx4w8OPGjwyBcKJnEeD5gwdwJwPftWHNe6ql5cQ22hxzCBwshV9gYkKdzqVXLfKMNgD5j1zmvVhShyptb+ZwynK7SZ2k/7QFrbTvDP4au45EO1la4XIPp0qL/hoWx/6F65/wDAhf8ACvLtU0DXL7Vbm7k0wxGVt7KJFYLnPA55+6Tgc4FZ2p6Hf6R891AVhMjRJKPuuVOOO/OMjPUV0LD0X/w5m6k0fVfhjxJaeK/Dtvq9mkkcU2QY5PvIwOCD6/WtQtXn/wAGm2/DK0/67zf+hV3Jk9686cOWTSOlSukyffSh6q+Z70eZ70uUOYt7/emmT3qsZfemNL70cocxZMvvTPM5qsZfek8yq5SeYsmSml6g35pkk6RDLsB7d6aiHMWd9Vp7xIsj7zeg7VRn1BnyE+UfrVFpveto0r7mUqnYuS3TSHLHNOglGw/Wsp7j3qW2uf3bc/xVtKFkZKepuA4pwaq6yK/KnNPBrnaNkycPXL+PtbvdN0i1t9Py1zfTiDYib3KEfMVH9a6EGuR8c3X9mat4e1eaKR7OyuS0rIM7ehA9s4NZVdINmtPWSOB8Sa5deF/G9rr+nyfM90bSeSaMmNYyI1OeBg7UB/OvTPGfiHSLnRNV0q31K2lv1t5N1skgMg+Q9V69x+deV6v4n0q5N3b3Omf2pZXl8k6W5RxKDnkDb6jg1z2mara3HjeGOx00WDt5iOrFvMCbTlWyfp15rz4TtFo65R1udj8SSW0fXgRjGroMfS3Nej/CyXd8MNCIPymDr/wJq85+Jrf8STxGV4P9sH/0S1YngO6ury6gHhXRNQh8uzxK635ijc7uoLAjr2FFGXLJjqq8Ud7aEDU79m+6dUk/9lrNe7mm8mK5sZCkjMCpdCpGemM9hg8is2KbWVhIgsFmuzqT+aGkyQcLyW6HB745p7XDsUFw7y7twWLeGAB79M461w5tLmjDTuduWqzlr2NmGe4aJWS1Gx8lQJRyBnnj/H0qxbXctyIo2nihXyy88eCyoSRtbcO3B61z8VvawCaOcpCDFvURS4VsfwKuffpj6mr2m65FLbskUgctJsWMDYEwOnOQOucntXgpW1R67RHeXktleyIyyzAA7J41CmQgjCqM5PX9M1k7rm8tbLUZLSSK9ZcSLI+1V5Iy46+4471eN5dSvcyWj26ymTDhmJDgccDgY4PPtVK5ubQ20ymKU3746g+XIwHABPULn25FaL0JdyOxs5GhluM293dT/wCslj+WIrzj5QuSR70610V9V0q8v2vNOitbGQRzSyylDls4AXBPpx1+tJeXtrA8anCxSHZGTjzHYZ4ycnbk9sCsN288/vVjmlB2yOnOTjsO3Fawabu0RK9rJmpDLoFhcfIt5qsg6LgW8C+oycuR7YWuhu9XvU8PiWyZNNTyogEtF2sAVHBkOWP51wts5cM+YwCxQIAcnA/z39a7Cdi3hSRmGD5EH4fIK9vLtXPTt+Z5OOVlHXudb8W4IovhbeCONRmSEt3J+cd+tZuhgJP4az/z0AB/CCr3xel2/DC695IB/wCPiqmmZSbw2CP4x/KCu6qrVUcVN/u2X/iX4G1HxXd6dfaVcW8dxZAqY5zhSCQQQcEdexrl28B/EE25gF9piwkbQisoCrxwMJwOBxXsBbjNN3e4r0VNpWOJpN3PH08A+PY7WaIXWmbpHEgkL5ZDhgdvycZDdetVdS+GXjjV0jW9utOlEZJX97t6/RK9pJpM+lUqjTurCcUY/gfQZfCvhC10q4mSaeMs8jJnbljnAz1x61vGQetVjJTDLUct3cfNYs+bSGX3qr5tBko5BcxYMvvSeZmqjzpHy7hfrVaTVIk4QFz+Qq1Tb2Jc7GmGyabJdRQ/fcA+g61iS6jNJwW2D0WqzT+9aqh3M3V7GxLqjNkRjaPU9apPckkksSfU1QaeommJPFbRpJbGbqNl5rjHeoJLn3qsSxHJxUbyRp94j8a0UDNzJmkZ+lWbRD5TZb+L+grIkvwoIUZ+tSWd7I0THdj5u30FVOm7CjNXNqK8DYKOD7g1dj1Fhw2GH61xa+dG2RkfSrEeo3MX3vmHuKJYdPYI1mjtkvYX/i2/WpWEc8LI6pLG4wysAwI9xXHx6yp++hH0q5DqkR+5NtP5VzSwzR0Rro2rbRdKs7lbi20yzgmX7skcKqw+hArB17wnoNuL3W4NLgi1ORXZ7lQQzFhyT9a1IdUkx95XHvVfXb7ztDuVK7f3bc59q4q1Fxg9DppVE5I8++JCl9I8QjGf+Jw36QtXXfDe4+xfBrSbkLu8iyeQKTgHBY4rnPGyCXS/FAP8GpSt+Vu9bHgS6iPwS0+PzI1ZrCRBvYKMncByeOtcGFXvM7K791HOWeqyXGhWuoWU5tn1O7luAHiztLH7uQTwPWix/seS6P2KXUGk+45KoSeenIHHHrWZY6xo9tpPhzTrrU7WC50+XbdRNIMpznr0I9wateHpLH7bNN9qgI80lQJBkjnmsKtqitUVzam3Td4OxpJ4cgmkjWWa++0Lnyy8MTtjPAGG7ius034Zqmm3NxLFcpcFnKxlCobjg8NgZpkBjkvLaRWU9MkH3r1lsGzJUgjb25rm+r0n9k2eIqLqeI6h4XjieJ5J5t8K4Ci3bao4yD82DkZGe1YkltHdwQpe6hLBjO+JIAM4yME7zx0Neia4oaGVVA2nOe1ef3EQMhEZzz3pLDUf5SvrFXuPi8Gm80s3ttcG3nCNEqJGrZUnuxfg4z0rlrvQ4LaQxSX7xiOX5eY+R64yefrXpmiKE0KTg7ckZrzjW1IvySDgydx71aoU10F7ao92DeFTYIk1q15tkBDO7xBWyOTgAkHNaE0dxY6CsN9dhkugkUSxpuZSvQknbkYGK3ZNVtNNtrG4ea1k8kq5jmcbWx2Iz0rN8R+OrZ/Ilh1DSIZZZyRFbwROY8g4AJBOc454rWm+S/JpcxqXn8TNDxvqdz4p+CMd/b2cjT3ckLCCBTIceZ6DnoK1bCw1ES+HC9hcgqyl/wB03yZWHrxx0P5VzHifWtTi+CMbSahdC+ZoRK8c+MZk5A2HHTjitgKIY/DTMXbeqM+XPznbD19a7asZe0jc5abXJKxX+LskreJvDmn3U8sFhM2Zl3lAcyKCx+gzz2riho+i6iTcWurS2tuCVYeZkblxkKHbd82SRnj5TW/8UpgutaFeNCq28RYMWTenDKSCO/HbPNYlzq/hS7m3XUSzNvLlzE/ORHkAjBIAVwueQSCc8mvWSlFI4U0yD/hGrSS3jkj10/MochpEzs25Lj5umTtwecg1ia3btpGpCK1v5ZUCLIkgk+YZHfB4PtWt9s8HGGfFiwdUKxZ3jPyryTk/Pu3c8DFcnkbdo6n0rSCb3FK3Q+pNLu2l0LT555cySWsTuzHliUBJ/OnSajbr/HuP+yK5203xabZxupDpbxKynqCEUEU8sx7U40U1dmMqrvoa0mrf884/zNV5L+Z+r7R6LxWeSwHJAqMyxr96VfzrZUkjJ1Gy40wJyTk0wz5PFUnvYF6Fm+gqM6ljhIvzrRQZDkaBkY9qCeMlgKynvJn9voKi3yOeST9av2Yuc1muYk/iz9Oage/H8K/nVHa5pBE5pqMUS22TSXrtxu4qBpiaXyCacIKtNLYVmyBmZu1XdPU+Q3X739BUYix2rQsYv3Lcfxf0FZVZ6FwWplXGvLBcIn2ZHEpCxgSYYtzwfyNOXxBp/l3BmRkMBwyodxzjP8q4xYL+a7/s5bKKfT1PmbQxQrzyxPqSTgde9XF1a31rxBDbaJY3Nnb27COdipUHkfm3vXwccyxfSf5H2MsBhusfzN+z8SabfxoyJ8zDcY/MUuozjJH9KdqmrwWw22NtJdSeoG1R/jWzdaJp1pcStb2UaybjlmyWb6msea5ihcqLOHI45Lc/rXrUsZXir1J3+SPMqYai37kbfM5tvEHiGOQmO3IHYKgwK6bTdTg1G2sjfeYLlo2EwYvGucHjHA9KdDdJJx9igx/wLj9avw6n9n2eVaQDb91vm4/Woq4iVRWuVToxg7pGd4gn06603VPMmiZ7rzLiRRKRmTyyvY+hxivEtD1q/jgGl3s1wuneZHhHysagMSfp1r6GbUzcj99a2+W5PDfN+tOittNbiXToCByV+Yj+dc0W4m7imeP+LtI8PWl7LJpdrYXEb5wUbzB+BzWDpPhez1y7Cz+ZGSM5Rjx+de+3XhPwzrAAuNCtc/3lBUn8RTbT4XeERMPI02SF243x3Uq/yalcLHlek/CiC/8AEcWnw6zc2+9goZkDgfhkV6Bf/AXUtO0mZ4/F2VUdFtCrH8Q9dlp3ws8O21xFewT6tFOuCCuoScH881t6hpwa0a2F/qIQjGTdMT+ZpB6HzVq/gafT4Nza1cyH08xx/wCzVzI0WZ2Km+uBjv5zf419A6l8PdLu8+Zfatt7r9qB/mtYEvw20GFjtm1I/wC0bjp+lGo7HJ+EfhPc+JNPmlPiGW3C8bDG0h/PeK47xJ4Q/sfVZrX7c83kuU3FSM47/eNe36bpFrolu0Frdagkbc4+1OpP5EVkX3grQ9RuHuLhLyWWQ7iWu5D/AFoCx59a/Dawn8O2+qT6hNI8hx5SlRt/rWofBfhy28MS3s0MYuYx8jSTHn3xmuqPgjQY4REbW4df7pupCPyzVU+E9BtDxpcR/wBtiWNFwseeeJtbRIp9H0uRXsZZ4ZH8kbkO1efm+uK9W8W39nb+HNIltLkedAsXAfLfdiJGBz2/SsW5hsLeLyYdNhVAdxHzdfrmnXOsy3QhSe2hYQ42Y3DsBzz7Vbm2077EKNrkcXizxBOP3Vszwk5XfCCD6H5v61ftNe1kS7riytZE7qY1U/mBT7DUGlcJJbRKMdt3+NSahqH2Yfu4Ise+f8a7FirdTF4dPobNpq9rcoPMgjt5P7ropH5gVZeTZhkhTPGMRj9DXDPrc+4hYYh+B/xqWy167+0IgCopPKgnBFRUxNZ605W9UhwoUtpr8TrZL2NEDvdooclVyB87eg9TQ8kKqfP1BIXUbmRnAKj3rGupbCW9Np5ZMrDG1wAq89QPX3qAaRaymO3j1KaKcESrtYNIcEfMP5En1rzP7YxSdnJfcju/svDtXt+JvzQwIW3yyMFAJbb8vTPWq8zQwXBiMTttUSO2QAqkZB9x/hWYXltZpZnuJ5YCdrI84DR+4A4wB79/WrcdtDYXTWPmtc3FywYbiDvXbwMkYxih5zi39r8ENZXhusfxLlm1pfErbFZm279quCdvY9elMl1TSbOG4aVw0kLBDFGwY7j2OOmO9Yeoabq9nLG2iR2kEqZWVHx8yns2Bzzg8Yqf7bY2F1/pmmiC3bCyTnaSZCewH49cVMs3xclbm/IpZZhk78o618WWDW1xLd2zItugZpYm3JnuDxn+fWtODX/D89vbSx3e8TjptK7WOAFORwckcGsfWI7K9vY7ezZTcTozqTs8zYOT7Aduajg85bcyPbxQWTZVftD4Vd2OqEHOT6c/nULNMVa3Oy3l+Hbvym1JfvDCE8iKe5Vv3iI5CqO3JHepotT0+VvLW4gaVWCSRLICyk9B9awtqR6hG+oIskMUWyCSRQkcYJ+4pPJJPQE8dqqSaRY3t9FaWd19nRHNw7Qsm+XPUHnOMkg/1pRzPFL7bB4DDv7COjvLu5eM/wBmW9tIwIJaWU4Cjr0/LPSoJb2/dJZY0tLdJCfL3EuEHb0yev6VlXmmtrVvHLfxXEKxyY8syKjEAgAHaD8pGTT9S1O3SGK+vbl4tHV8uYyQ0/BBV+MqB0rP67iZP43ctYSgl8CJYtdkilYTzIY7Vf3zNDt8xuuVO7A64x7Vo6f4lFxC72yRyRbyAyhjnge1c1eXOg6lp51e0ilh05TtVnQ4ByRlVJ5znvx0qzp2my3EUsv2qX5pM/Idg+6Ow4qli67dpTf3kyw1FaqCM69vZo53e5eNgqblSMlCGz/e79+Ki03UriXWrP7IHfzLlTIDDjYNwHUcHuajvVjimDTEffGFOMH+Vdb4lFjoPhjRNSW1kR78FvLhYIEIPGOOfxpYWhGp70naxWIrOnoludlqVuxvJtozlj0+tcpfWbrJIxQ9euKqWPju91W4aNbi6jOMl2ihP6baoeOde1vQrq+t7S+S6e025aa2QBs/SvTbR52prwINoAGMetWlYL99fm9cV44nxW14I29bQy54xDx+WaQfFHxQ75EVm3/bA8/rUOSLSZ7TDuJJxj2rQhXHQA44GK8NX4o+KgAPs1i2On7luP8Ax6rEXxa8Vw4P2SxwO3lt/wDFVPMiuVnvsDqqAA8+grWsQolQluVPSvndfjT4nUfNp2nscY+44/8AZqtw/HnxHCfl0fTc57iQ/wDs1LmQcjPqO35gAPXk8VQ1CN2kJDcYxzXzuP2jfFqgBdL00Af7D/8AxVRS/tA+Lpl+bTtN+ux89f8Aep86FyM9wuwcsCRn19Kxrj90GLHp1rx1/jn4lbltN07Psrj+tV3+M+vyY3aZYfk/+NLnQ+VnrE3718b/AJRzxzz9frVaONRIec15U/xc12TIOm2Q+gf/ABqIfFLXAcvYWh4x0Yf1o50HIz1q4Yx9TjjrWTdMZMjdjHNedS/FTW5Bh9MsiPYOP61Xl+IutyjnTrRVA6Yf/GjmQcrO1l+8AOeOtVwmG9TXDv481luFs7VR/usf61GvjnXAfktbX/v23+NPmQuVnp2nJiQFuMin6lGGIHXtXmkXxF16Bt32WzOPWNv/AIqp5fiVqbwMzW1mJs/L8jY/9CpcyuOzsdolm0hO1c59OaemmSPMmBtyR1p/gJtW8QtZC7vYbRry5MAMVsrbBtBzyeetWte1Z9HvWtmnnlMbFd4hiUkjv0rdNGNjJ1DUZ7bVLqJCQ5kZOcsCue3HFZserXcMUd1Zl43c8zsy7nUHBXJ7dOvWum8G2Vh4lS/uZknWWBXlZmYNvYAHpjABzWXG8c908UJZXV+I1OUPPIOTxXmYihGn70Xe56VCs6nuvobEM9lqybreaG03bXEjEiRG24Bbjg5/DFN0qwuYJp4JbqWbVIo8DUGjEgfBONgJxnn61NYWc4dppJELfcw53KO/4Yz+VW7+0SazURy+UCMhkQZQD0B+nauC9tDqKgvZ7O8tYpraeM3Un7wsgJjwOrEE4PYD3q5rkOlXEBMhtpjcEZyMcAd8dT1we2aryW1+9hdXOqyJuuAAI7Zdo2g9PmPXkmobXQ7OO43Rqks23MSSyOzcDkjdkY9ccf0Vuo7lFfD+mWUcd/FBOf3qxBg0mdpIGASDkc/TrXUXDJNDFLdwxOkShEgYAhQCMEADrmqkEUdxCEN0uWOyX5mYIy8MAeg+mBSxXskbstpMt3ZoQscrHadw42Fxn5fU03d7iQNYxPdRpc3KW0bMW8+TGXyc7QWPXnr7VgnQbeOIKQg09ZyUV4z5rHOM7sj1ra1KO11KCOAsVgRMeXGVKuR12qQSwHTNMS6MUKIjTLGQFV5WD7sZAG7OATxxTQiO31SUXT6dcaX5FuMOxJ3A9MYOAMnjvxSuL64inkvbcKzZWO0YDdJGMgBzyAD1FTGTdKGlgQ4P/HxIhXdnG1VTnpnqaz7+4h0j7VI1zcL5pIWQzhmiXAOBkYGDjA96dgGz6XGZpJ7mC3t40iDrCAGVAO5HH5dK1NO1rT/KkRJoTskKkgY5wK5hLqTVNSbVNPuZGiKeX87AA9MgEdenOayrA2Vq11G1xcRDz2KghWyOOck+ua2pwu9TKcrLQ6C/TwzqLZuL6xy3AJnUH8wapXem6bNaw2x8SO9vbf6qNtQVlTPoGzxRRVxi4/C2RKSlukQW2maZbXJaLxMIUx1E8RzU+o2mmarcTz3/AIkM3m4JY3SfP+AxRRVPmf2mJcv8qM+Lw54SiUeXd2YY9d8wyT+dW5LHwxBKsQvLJuM5SYfpzRRUcl92y1O2yRaXTvCuwlru0Q54Hnox+vBqOTTPDYQhr21Ix0W4TOfzoopez82HtH2IDpnhRV+a6iGASW89CPpjOajTTPChgVxqVtIGJ6yAYH+FFFNUvNhz+RJBpHha5QyR6haIp+7unUbvwzkfjUh0Hw8h51PTnA9LhQf50UUnT82CqeQf2H4VQFpdVsiOoxMp/OnJoHhu5KhNSsY8ZOGnX5vxzxRRT9n5sPaeQyPQPDvl721OxVRw375M57/xZqRdH8KBAw1Sz2nv5qH+tFFHs/Nh7TyIJLHwqg3JqFnJjOQ0wGMVVK6Jvxmx2qOf3ycfT1ooo9n5sPaeROdM0GchpbuwjRvSdAR6cA1YTSfCqwnfe2m4DJP2hcfzooo9n5sOfyHDR/Cc6DF9ZRcZy86/yzVK48M+FXkRZdSsnDZIAmA/keKKKfJbqxc9+ho6XJpeg3MT2XiExPFJ5kYjmRgpxjPJ6/0qDUILHVrtprrxDFuZiSVnj5Jooq1zL7TJfK+iK9vZabpsUqp4reKGfKOIrwJuzxg7e3rV/TLTw9osQka+s2ccYWcOc+vWiik4uW7YKXLsjag17TIrhYxf2SxOM/69N273xxjHerZ1/RkVSdXsldztG2cE8++f17UUVn7GJftWQHXtDSQedqNk8kzhS7SKxIBwFBBwPxps2t6MzeWdQtU2NtQrKgx05yD/APWoop+wiHtWVLrXreeOKC31DT7plIZDczoseQcev45NRSeKtLi099PS6tluSdokXy/LiIHOBk5Xjrz1oopqjEXtWRTeOViKS3t9aMCNm2GUMeM5PbGePyqhceJ7W0g/eXsJUqHSOJlbGeRnnA/I4ooqlRiL2rKp8WQpD9pS+jleZtp3yjKgdP69h1qq13C2x7m+sJTcTkurSbgueg5PT3ooqvZRRPtGyxc6pZaRL5Onz2MTFwsojlUIeh4OTxz1pNJWzNvK/mW8xklLltwPJxxRRTjTS2JlNs//2Q==';
+const ICO=t=>t==='s'?ICO_S:ICO_C;
+const KEY='shear_consol_v2';
+let db;
+function load(){try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!db||!db.projects)db={v:2,custom:[],projects:[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('حافظه پر است؛ از داده‌ها پشتیبان بگیرید')}}
+const allCompanies=()=>COMPANIES.concat(db.custom||[]);
+const getP=id=>db.projects.find(p=>p.id===id);
+const MODE_NAME={d:'پیش‌نویس کنترلی',t:'انجام آزمایش'};
+const T_NAME={s:'برش مستقیم',c:'تحکیم'};
+const r3=(v,n=3)=>v==null||!isFinite(v)?'':String(Math.round(v*Math.pow(10,n))/Math.pow(10,n));
+const U=l=>String(l).replace(/\(([^)]*)\)/g,'<span class="u">($1)</span>');
+const bhNum=v=>String(v==null?'':v).replace(/^BH/i,'');
+const yearOf=p=>String(p.date||'').slice(0,4);
+
+/* =================== ui helpers =================== */
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function ask(msg,ok='بله، حذف شود'){return new Promise(res=>{const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box"><p>${esc(msg)}</p><div class="row"><button class="btn red" id="y">${esc(ok)}</button><button class="btn alt" id="n">انصراف</button></div></div>`;document.body.appendChild(m);m.querySelector('#y').onclick=()=>{m.remove();res(true)};m.querySelector('#n').onclick=()=>{m.remove();res(false)}})}
+function setTheme(t){document.body.className='th-'+t}
+function head(title,back,extra=''){return `<header class="top">${back?`<button onclick="location.hash='${back}'">‹ بازگشت</button>`:`<img src="icons/icon-192.png" alt="">`}<h1>${esc(title)}</h1>${extra}</header>`}
+
+let cur=null,curSave=()=>save();
+function setPath(o,path,v){const ks=path.split('.');for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=v}
+function getPath(o,path){return path.split('.').reduce((a,k)=>a==null?a:a[k],o)}
+function readEl(el){let v=el.value;if(el.dataset.int){v=P2E(v).replace(/\D/g,'');if(v!==el.value)el.value=v}
+  if(el.dataset.bh){v=P2E(v).replace(/\D/g,'').slice(0,2);if(v!==el.value)el.value=v;v=v?'BH'+v:''}return v}
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.k||!cur)return;setPath(cur,el.dataset.k,readEl(el));if(el.dataset.k==='pi')cur._piTouched=true;curSave();if(el.dataset.on&&window[el.dataset.on])window[el.dataset.on](el)});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.k&&el.tagName==='SELECT'&&cur){setPath(cur,el.dataset.k,el.value);curSave();if(el.dataset.on&&window[el.dataset.on])window[el.dataset.on](el)}});
+function F(label,k,o={}){const v=getPath(cur,k);const t=o.type||'num';
+  const attr=`data-k="${k}"${o.on?` data-on="${o.on}"`:''}`;const L=`<label>${U(label)}</label>`;
+  if(t==='sel')return `<div>${L}<select ${attr}>${o.opts.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`;
+  if(t==='area')return `<div>${L}<textarea ${attr}>${esc(v)}</textarea></div>`;
+  if(t==='int')return `<div>${L}<input ${attr} data-int="1" value="${esc(v)}" inputmode="numeric" autocomplete="off"></div>`;
+  if(t==='bh')return `<div class="bhcol">${L}<div class="bhw"><span>BH</span><input ${attr} data-bh="1" maxlength="2" value="${esc(bhNum(v))}" inputmode="numeric" autocomplete="off"></div></div>`;
+  return `<div>${L}<input ${attr} value="${esc(v)}" ${t==='num'?'inputmode="decimal" autocomplete="off"':'autocomplete="off"'} ${o.ph?`placeholder="${esc(o.ph)}"`:''}></div>`}
+const SYM=(a,b)=>`<span class="sym">${a}</span> ${b?U('('+b+')'):''}`;
+function saveBar(back,pid,t,id,mode){return `<div class="row" style="margin-top:6px"><button class="btn" onclick="toast('ذخیره شد');location.hash='${back}'">ذخیره و بازگشت</button><a class="btn alt" href="#/print/${pid}/${t}/${id}/${mode}">مشاهدهٔ پیش‌نویس</a></div>`}
+
+/* =================== router =================== */
+function render(){
+  const h=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+  cur=null;window.scrollTo(0,0);
+  const A=$('#app');let pg='portrait';
+  try{
+  if(!h.length){setTheme('home');A.innerHTML=viewHome();bindHome()}
+  else if(h[0]==='p'&&h[1]==='new'){setTheme('home');A.innerHTML=viewProjForm(null)}
+  else if(h[0]==='p'&&h[2]==='edit'){setTheme('home');A.innerHTML=viewProjForm(getP(h[1]))}
+  else if(h[0]==='p'&&h[2]==='report'){setTheme('home');pg='landscape';A.innerHTML=viewReport(getP(h[1]))}
+  else if(h[0]==='p'&&h.length===2){setTheme('home');A.innerHTML=viewProject(getP(h[1]))}
+  else if(h[0]==='p'&&(h[2]==='s'||h[2]==='c')&&h.length===3){setTheme(h[2]==='s'?'shear':'consol');A.innerHTML=viewHub(getP(h[1]),h[2])}
+  else if(h[0]==='p'&&(h[2]==='s'||h[2]==='c')&&h.length===4){setTheme(h[2]==='s'?'shear':'consol');A.innerHTML=viewList(getP(h[1]),h[2],h[3])}
+  else if(h[0]==='p'&&h[2]==='s'){setTheme('shear');A.innerHTML=viewShear(getP(h[1]),h[4]);shCalc()}
+  else if(h[0]==='p'&&h[2]==='c'){setTheme('consol');A.innerHTML=viewConsol(getP(h[1]),h[4]);csCalc()}
+  else if(h[0]==='print'){setTheme(h[2]==='s'?'shear':'consol');A.innerHTML=viewPrint(getP(h[1]),h[2],h[3],h[4])}
+  else location.hash='#/';
+  }catch(err){A.innerHTML=head('خطا','#/')+`<main><div class="card">${esc(err.message)}</div></main>`;console.error(err)}
+  let st=document.getElementById('pgs');if(!st){st=document.createElement('style');st.id='pgs';document.head.appendChild(st)}
+  st.textContent=`@page{size:A4 ${pg};margin:8mm}`;
+}
+window.addEventListener('hashchange',render);
+
+/* =================== home (year → lab → text) =================== */
+function projMatch(p,q){if(!q)return true;q=P2E(q).toLowerCase();const s=[p.owner,p.job,p.borehole,p.location].concat((p.shear||[]).map(t=>t.sample),(p.consol||[]).map(t=>t.sample)).join(' ').toLowerCase();return q.split(/\s+/).every(w=>s.includes(w))}
+let HF={year:'',comp:''};
+function viewHome(){
+  const years=[...new Set(db.projects.map(yearOf).filter(Boolean))].sort().reverse();
+  const comps=[...new Set(db.projects.map(p=>p.company).filter(Boolean))];
+  return head('برش مستقیم و تحکیم','',`<button onclick="backup()">پشتیبان</button>`)+`<main>
+  <div class="card" style="padding:10px"><div class="row"><div><label>سال</label><select id="fy"><option value="">همه</option>${years.map(y=>`<option ${HF.year===y?'selected':''}>${y}</option>`).join('')}</select></div>
+  <div><label>آزمایشگاه / شرکت</label><select id="fc"><option value="">همه</option>${comps.map(c=>`<option ${HF.comp===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div></div>
+  <label>جستجو (مالک، شماره کار، گمانه، شماره نمونه)</label><input id="q" placeholder="جستجو…" autocomplete="off"></div>
+  <div id="plist"></div></main>
+  <a class="btn fab" href="#/p/new">+ پروژهٔ جدید</a>`}
+function bindHome(){const q=$('#q'),fy=$('#fy'),fc=$('#fc');const draw=()=>{HF.year=fy.value;HF.comp=fc.value;
+  const L=db.projects.filter(p=>(!HF.year||yearOf(p)===HF.year)&&(!HF.comp||p.company===HF.comp)&&projMatch(p,q.value)).sort((a,b)=>b.created-a.created);
+  $('#plist').innerHTML=L.length?L.map(p=>`<a class="item" href="#/p/${p.id}"><div class="m"><b>${esc(p.owner||'(بدون نام مالک)')}</b><small>${esc(p.company||'')} · کار ${esc(p.job||'—')}${p.borehole?' · '+esc(p.borehole):''} · ${esc(p.date||'')}</small></div><span class="tag">برش ${(p.shear||[]).filter(x=>x.mode==='t').length}</span><span class="tag">تحکیم ${(p.consol||[]).filter(x=>x.mode==='t').length}</span></a>`).join(''):`<div class="empty">${db.projects.length?'موردی پیدا نشد':'هنوز پروژه‌ای ثبت نشده.<br>با دکمهٔ پایین یک پروژه بسازید.'}</div>`};
+  q.oninput=draw;fy.onchange=draw;fc.onchange=draw;draw()}
+
+async function backup(){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box"><p>پشتیبان‌گیری از همهٔ پروژه‌ها</p><button class="btn block" id="e" style="margin-bottom:8px">ذخیره / ارسال فایل پشتیبان</button><button class="btn alt block" id="i" style="margin-bottom:8px">بازیابی از فایل پشتیبان</button><button class="btn alt block" id="c">بستن</button><input type="file" id="f" accept=".json,application/json" hidden></div>`;document.body.appendChild(m);
+  m.querySelector('#c').onclick=()=>m.remove();
+  m.querySelector('#e').onclick=async()=>{const blob=new Blob([JSON.stringify(db)],{type:'application/json'});shareBlob(blob,'shear-consol-backup-'+today().replace(/\//g,'-')+'.json','application/json');m.remove()};
+  m.querySelector('#i').onclick=()=>m.querySelector('#f').click();
+  m.querySelector('#f').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.projects)throw 0;if(!await ask('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟','بله، جایگزین شود'))return;db=d;save();m.remove();render();toast('بازیابی شد')}catch(e){toast('فایل معتبر نیست')}}}
+async function shareBlob(blob,name,type){try{const f=new File([blob],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500);toast('فایل ذخیره شد')}catch(e){try{window.open(URL.createObjectURL(blob),'_blank')}catch(_){toast('ذخیرهٔ فایل در این حالت ممکن نشد')}}}
+
+/* =================== project form =================== */
+function viewProjForm(p){
+  const isNew=!p;if(isNew){p={id:uid(),company:'',owner:'',job:'',borehole:'BH1',depth:'',gwt:'',location:'',date:today(),notes:'',shear:[],consol:[],created:Date.now(),_new:true}}
+  cur=p;curSave=()=>{};window._pf=p;
+  const comps=allCompanies();
+  return head(isNew?'پروژهٔ جدید':'ویرایش پروژه',isNew?'#/':'#/p/'+p.id)+`<main><div class="card">
+  <label>نام شرکت / آزمایشگاه</label>
+  <select id="pc" onchange="pcChange()"><option value="">— انتخاب کنید —</option>${comps.map(c=>`<option ${c===p.company?'selected':''}>${esc(c)}</option>`).join('')}<option value="__new">+ شرکت دیگر…</option></select>
+  <input id="pcn" placeholder="نام شرکت جدید" style="display:none;margin-top:6px">
+  ${F('نام مالک (کارفرما)','owner',{type:'txt'})}
+  <div class="row">${F('شماره کار','job',{type:'int'})}${F('نام گمانه','borehole',{type:'bh'})}</div>
+  <div class="row">${F('عمق گمانه (m)','depth')}${F('تاریخ','date',{type:'txt'})}</div>
+  ${F('عمق سطح آب زیرزمینی (m) — خالی = آب نخورده','gwt')}
+  ${F('محل پروژه','location',{type:'txt'})}
+  ${F('توضیحات','notes',{type:'area'})}
+  </div><button class="btn block" onclick="saveProj()">ذخیره</button>
+  ${isNew?'':`<button class="btn red block" style="margin-top:10px" onclick="delProj('${p.id}')">حذف پروژه</button>`}</main>`}
+function pcChange(){const v=$('#pc').value;$('#pcn').style.display=v==='__new'?'block':'none'}
+function saveProj(){const p=window._pf;let c=$('#pc').value;if(c==='__new'){c=$('#pcn').value.trim();if(c&&!allCompanies().includes(c)){db.custom=db.custom||[];db.custom.push(c)}}p.company=c;
+  if(!p.owner&&!p.job){toast('نام مالک یا شماره کار را وارد کنید');return}
+  if(!p.borehole)p.borehole='BH1';
+  if(p._new){delete p._new;db.projects.push(p)}save();toast('ذخیره شد');location.hash='#/p/'+p.id}
+async function delProj(id){if(await ask('این پروژه با همهٔ آزمایش‌هایش حذف شود؟')){db.projects=db.projects.filter(p=>p.id!==id);save();location.hash='#/'}}
+
+/* =================== project / hub / list =================== */
+function viewProject(p){if(!p)throw new Error('پروژه پیدا نشد');
+  const nt=a=>a.filter(x=>x.mode==='t').length;
+  return head(p.owner||'پروژه','#/',`<button onclick="location.hash='#/p/${p.id}/edit'">ویرایش</button>`)+`<main>
+  <div class="card" style="line-height:1.9"><b>${esc(p.company||'—')}</b><br>
+  <small>مالک: ${esc(p.owner||'—')} · شماره کار: ${esc(p.job||'—')}<br>گمانه: ${esc(p.borehole||'—')} · عمق گمانه: ${esc(p.depth||'—')} m · سطح آب: ${p.gwt?esc(p.gwt)+' m':'—'} · تاریخ: ${esc(p.date||'')}${p.location?'<br>محل: '+esc(p.location):''}</small></div>
+  <a class="big shear" href="#/p/${p.id}/s"><img src="${ICO_S}" alt=""><div class="t"><b>آزمایش برش مستقیم</b><span>${nt(p.shear||[])} آزمایش انجام‌شده · ${(p.shear||[]).length-nt(p.shear||[])} پیش‌نویس</span></div></a>
+  <a class="big consol" href="#/p/${p.id}/c"><img src="${ICO_C}" alt=""><div class="t"><b>آزمایش تحکیم</b><span>${nt(p.consol||[])} آزمایش انجام‌شده · ${(p.consol||[]).length-nt(p.consol||[])} پیش‌نویس</span></div></a>
+  <a class="item" style="padding:14px" href="#/p/${p.id}/report"><div class="m"><b>گزارش پروژه</b><small>جدول نتایج همهٔ آزمایش‌های انجام‌شده (برش و تحکیم)</small></div><span style="font-size:22px">›</span></a></main>`}
+function arrOf(p,t){return t==='s'?p.shear:p.consol}
+function viewHub(p,t){if(!p)throw new Error('پروژه پیدا نشد');const A=arrOf(p,t);const n=m=>A.filter(x=>x.mode===m).length;
+  return head(T_NAME[t]+' — '+(p.owner||''),'#/p/'+p.id)+`<main>
+  <a class="item" style="padding:12px" href="#/p/${p.id}/${t}/d"><img class="ic" src="${ICO(t)}" alt=""><div class="m"><b style="font-size:18px">پیش‌نویس کنترلی</b><small>ورود مقادیر مورد انتظار برای کنترل بازه و ساخت پیش‌نویس — ${n('d')} مورد</small></div><span style="font-size:22px">›</span></a>
+  <a class="item" style="padding:12px" href="#/p/${p.id}/${t}/t"><img class="ic" src="${ICO(t)}" alt=""><div class="m"><b style="font-size:18px">انجام آزمایش</b><small>ثبت نتایج واقعی آزمایش و استخراج ${t==='s'?'c و φ':'p′c و OCR'} — ${n('t')} مورد</small></div><span style="font-size:22px">›</span></a></main>`}
+function viewList(p,t,mode){if(!p)throw new Error('پروژه پیدا نشد');
+  const arr=arrOf(p,t).filter(x=>x.mode===mode);
+  const sub=x=>t==='s'?(()=>{const r=shCompute(x);return `عمق ${esc(x.d1||'—')}–${esc(x.d2||'—')} · c=${r3(r.c)||'—'} · φ=${r3(r.phi,1)||'—'}`})():(()=>{const r=csResults(p,x);return `عمق ${r3(r.ov.zm,2)||'—'} · OCR=${r3(r.ocr,2)||'—'}`})();
+  return head(T_NAME[t]+' — '+MODE_NAME[mode],'#/p/'+p.id+'/'+t)+`<main>
+  ${arr.length?arr.map(x=>`<div class="item"><img class="ic sm" src="${ICO(t)}" alt=""><a class="m" style="text-decoration:none;color:inherit" href="#/p/${p.id}/${t}/${mode}/${x.id}"><b>نمونه ${esc(x.sample||'—')} ${x.borehole?'· '+esc(x.borehole):''}</b><small>${sub(x)}</small></a><a class="btn sm alt" href="#/print/${p.id}/${t}/${x.id}/${mode}">پیش‌نویس</a><button class="btn sm alt" onclick="dupTest('${p.id}','${t}','${x.id}','${mode}')">کپی</button><button class="xs" onclick="delTest('${p.id}','${t}','${x.id}','${mode}')">×</button></div>`).join(''):`<div class="empty">هنوز موردی ثبت نشده.</div>`}
+  ${arr.length?`<a class="btn alt block" style="margin-top:10px" href="#/print/${p.id}/${t}/all/${mode}">پیش‌نویس همهٔ موارد (${arr.length})</a>`:''}
+  </main><button class="btn fab" onclick="newTest('${p.id}','${t}','${mode}')">+ ${mode==='d'?'پیش‌نویس کنترلی':'آزمایش'} ${T_NAME[t]} جدید</button>`}
+const MW=()=>({no:'',empty:'',dry:'',wet:''});
+function newShear(p,mode){const n=p.shear.filter(x=>x.mode===mode).length;return{id:uid(),mode,sample:String(n+1),borehole:p.borehole||'BH1',d1:'',d2:'',stype:'دست‌خورده',gamma:'',w1:'',w2:'',mold:'10x10x2',speed:MOLD_SPEED['10x10x2'],kf:'1',term:'10',shape:'بدون پیک',stepdl:'',mw:{b:MW(),a:MW()},rows:[{s:'0.25',t:''},{s:'0.5',t:''},{s:'0.75',t:''}],date:p.date||today(),tester:'',preparer:'',notes:''}}
+const DEF_STEPS=()=>[['0.5','L'],['1','L'],['2','L'],['4','L'],['8','L'],['16','L'],['32','L'],['8','U'],['2','U'],['0','U']].map(a=>({kg:a[0],k:a[1],e:'',fin:''}));
+function newConsol(p,mode){const n=p.consol.filter(x=>x.mode===mode).length;return{id:uid(),mode,sample:String(n+1),borehole:p.borehole||'BH1',stype:'دست‌نخورده',H:'',gl:'',gw:'1',nov:'0',ov:[],dia:'50',h0:'20',lev:'10',t90:'20',gd:'',w:'',S:'100',gs:'2.7',e0:'',ll:'',pl:'',pi:'',r0:'0',dir:'افزایشی',cc:'',cr:'',pc:'',times:STD_TIMES.slice(),steps:DEF_STEPS(),date:p.date||today(),tester:'',preparer:'',notes:''}}
+function newTest(pid,t,mode){const p=getP(pid);const x=t==='s'?newShear(p,mode):newConsol(p,mode);arrOf(p,t).push(x);save();location.hash=`#/p/${pid}/${t}/${mode}/${x.id}`}
+function dupTest(pid,t,id,mode){const p=getP(pid),arr=arrOf(p,t),x=arr.find(a=>a.id===id);const c=JSON.parse(JSON.stringify(x));c.id=uid();c.sample=String(arr.filter(a=>a.mode===mode).length+1);arr.push(c);save();render();toast('کپی شد')}
+async function delTest(pid,t,id,mode){if(!await ask('این مورد حذف شود؟'))return;const p=getP(pid);if(t==='s')p.shear=p.shear.filter(x=>x.id!==id);else p.consol=p.consol.filter(x=>x.id!==id);save();render()}
+
+/* =================== SHEAR: calculation =================== */
+function wCalc(m){const e=num(m.empty),d=num(m.dry),w=num(m.wet);if(e==null||d==null||w==null||d-e<=0)return null;return(w-d)/(d-e)*100}
+function shCompute(t){
+  const rows=t.rows.map(r=>({s:num(r.s),tau:num(r.t)}));
+  const pts=rows.filter(r=>r.s!=null&&r.tau!=null);let c=null,phi=null,r2=null;
+  if(pts.length>=2){const n=pts.length,sx=pts.reduce((a,p)=>a+p.s,0),sy=pts.reduce((a,p)=>a+p.tau,0),sxy=pts.reduce((a,p)=>a+p.s*p.tau,0),sxx=pts.reduce((a,p)=>a+p.s*p.s,0);
+    const den=n*sxx-sx*sx;if(Math.abs(den)>1e-12){const m=(n*sxy-sx*sy)/den;c=(sy-m*sx)/n;phi=Math.atan(m)*180/Math.PI;
+      const my=sy/n,sst=pts.reduce((a,p)=>a+(p.tau-my)**2,0),sse=pts.reduce((a,p)=>a+(p.tau-(c+m*p.s))**2,0);r2=sst>0?1-sse/sst:1}}
+  return{rows,pts,c,phi,r2}}
+function shGeom(t){const L=MOLD_L[t.mold],h=MOLD_H[t.mold];if(!L)return{};const V=L*L*h;const gd=num(t.gamma);
+  const wb=wCalc(t.mw.b),wa=wCalc(t.mw.a);const w=wb!=null?wb:num(t.w1);const dry=gd!=null?gd*V:null;
+  return{L,h,V,dry,water:dry!=null&&w!=null?dry*w/100:null,wb,wa,w}}
+function shExpected(t,row){
+  const L=MOLD_L[t.mold],kf=num(t.kf)||1,term=num(t.term)||10;if(!L||row.tau==null||!(row.tau>0))return null;
+  const step=num(t.stepdl)||L*5,pk=t.shape==='با پیک';const out=[];
+  const ep=Math.min(0.045,term/100*0.6),xh=pk?0.012:0.003,xe=term/100,rr=0.7;
+  for(let dl=0;dl<=1e5;dl+=step){const dh=dl*0.01,eps=dh/(L*10);if(eps*100>term+1e-9)break;
+    let r;if(!pk)r=(eps/(eps+xh))/(xe/(xe+xh));else r=eps<=ep?(eps/(eps+xh))/(ep/(ep+xh)):rr+(1-rr)*Math.exp(-14*(eps-ep));
+    const ta=row.tau*r,A=L*(L-dh/10);out.push({dl:Math.round(dl*100)/100,f:Math.round(ta*A/kf*10)/10,eps:eps*100,tau:ta,A})}
+  let m=0;out.forEach((q,i)=>{if(q.tau>out[m].tau)m=i});if(out[m])out[m].peak=true;return out}
+
+/* =================== SHEAR: form =================== */
+function viewShear(p,id){if(!p)throw new Error('پروژه پیدا نشد');const t=p.shear.find(x=>x.id===id);if(!t)throw new Error('آزمایش پیدا نشد');cur=t;curSave=()=>save();
+  if(!t.mw)t.mw={b:MW(),a:MW()};
+  const isT=t.mode==='t';
+  const rows=t.rows.map((r,i)=>`<div class="rowx"><span class="n">${i+1}</span><input data-k="rows.${i}.s" data-on="shCalc" value="${esc(r.s)}" inputmode="decimal"><input data-k="rows.${i}.t" data-on="shCalc" value="${esc(r.t)}" inputmode="decimal"><button class="xs" onclick="shRowDel(${i})">×</button></div>`).join('');
+  const mwRow=(lbl,k)=>`<tr><th>${lbl}</th><td><input data-k="mw.${k}.no" value="${esc(t.mw[k].no)}"></td><td><input data-k="mw.${k}.empty" data-on="shCalc" value="${esc(t.mw[k].empty)}" inputmode="decimal"></td><td><input data-k="mw.${k}.dry" data-on="shCalc" value="${esc(t.mw[k].dry)}" inputmode="decimal"></td><td><input data-k="mw.${k}.wet" data-on="shCalc" value="${esc(t.mw[k].wet)}" inputmode="decimal"></td><td id="mw-${k}">—</td></tr>`;
+  return head(T_NAME.s+' — '+MODE_NAME[t.mode]+' — نمونه '+(t.sample||''),`#/p/${p.id}/s/${t.mode}`,`<button onclick="location.hash='#/print/${p.id}/s/${t.id}/${t.mode}'">پیش‌نویس</button>`)+`<main>
+  <div class="banner">${isT?'ورود σn و τ به‌دست‌آمده از پیش‌نویس آزمایشگاه (پیک برش) — خروجی: c و φ':'پیش‌نویس کنترلی — مقادیر مورد انتظار برای کنترل بازه؛ نتیجهٔ آزمایش واقعی نیست.'}</div>
+  <div class="card"><h3>مشخصات نمونه</h3>
+  <div class="row">${F('شمارهٔ نمونه','sample',{type:'int'})}${F('نام گمانه','borehole',{type:'bh'})}</div>
+  <div class="row">${F('عمق لایه از (m)','d1')}${F('تا (m)','d2')}</div>
+  ${F('نوع نمونه','stype',{type:'sel',opts:['دست‌خورده','دست‌نخورده']})}
+  <div class="row">${F('γd (gr/cm³)','gamma',{on:'shCalc'})}${F('w % (قبل از آزمایش)','w1',{on:'shCalc'})}</div>
+  ${isT?'':F('w % (بعد از آزمایش)','w2')}
+  ${F('نوع قالب (cm)','mold',{type:'sel',opts:MOLDS,on:'shMold'})}
+  <div class="row">${F('سرعت آزمایش (mm/min)','speed')}${F('تاریخ','date',{type:'txt'})}</div>
+  </div>
+  <div class="card"><h3>تنش‌ها (kg/cm²)</h3>
+  <div class="rowx hdr"><span class="n"></span><span>${SYM('σn','kg/cm²')}</span><span>${SYM('τ',isT?'kg/cm² — پیک':'kg/cm² — مورد انتظار')}</span><span style="width:34px"></span></div>
+  ${rows}<button class="btn alt sm" onclick="shRowAdd()">+ ردیف σn</button></div>
+  <div class="card res"><h3>نتیجه</h3><div id="sh-out"></div></div>
+  ${isT?'':`<div class="card"><h3>برآورد قرائت‌ها و وزن‌ها</h3>
+  <div class="row">${F('ضریب قرائت نیرو (kg به‌ازای هر واحد)','kf')}${F('پایان آزمایش در ε (%)','term')}</div>
+  <div class="row">${F('شکل منحنی تنش–کرنش','shape',{type:'sel',opts:['بدون پیک','با پیک']})}${F('گام ΔL (0.01 mm) — خالی = ۰٫۵٪','stepdl')}</div>
+  <div class="hint">طبق ASTM D3080 جابجایی نسبی پایان آزمایش ۱۰ تا ۲۰٪ است. جدول قرائت‌های مورد انتظار در «پیش‌نویس» چاپ می‌شود.</div>
+  <div id="sh-geo" class="hint" style="margin:8px 0"></div>
+  <div class="scroll"><table class="grid"><tr><th></th><th>شمارهٔ ظرف</th><th>وزن ظرف خالی (g)</th><th>ظرف + خاک خشک (g)</th><th>ظرف + خاک مرطوب (g)</th><th>w %</th></tr>${mwRow('قبل','b')}${mwRow('بعد','a')}</table></div></div>`}
+  <div class="card"><h3>امضا و توضیحات</h3>
+  <div class="row">${F('تنظیم‌کننده','preparer',{type:'txt'})}${isT?F('آزمایش‌کننده','tester',{type:'txt'}):''}</div>
+  ${F('توضیحات','notes',{type:'area'})}</div>
+  ${saveBar(`#/p/${p.id}/s/${t.mode}`,p.id,'s',t.id,t.mode)}</main>`}
+function shCalc(){if(!cur||!cur.rows)return;const R=shCompute(cur);
+  const out=document.getElementById('sh-out');if(out){
+  const pts=R.pts.map(q=>({x:q.s,y:q.tau}));const line=(R.c!=null&&pts.length)?(()=>{const xm=Math.max(...pts.map(q=>q.x))*1.1,m=Math.tan(R.phi*Math.PI/180);return[[0,R.c],[xm,R.c+m*xm]]})():null;
+  out.innerHTML=`<div class="row"><div class="out"><small>${SYM('c','kg/cm²')}</small><b>${r3(R.c)||'—'}</b></div><div class="out"><small>${SYM('φ','درجه')}</small><b>${r3(R.phi,1)||'—'}</b></div></div>
+  ${R.r2!=null?`<div class="hint">برازش خط τ = c + σn·tanφ به روش کمترین مربعات (R² = ${r3(R.r2,3)})${R.pts.length===2?' — فقط ۲ نقطه':''}</div>`:'<div class="hint">برای محاسبهٔ c و φ حداقل دو جفت σn و τ لازم است.</div>'}
+  <div style="direction:ltr;overflow:auto">${pts.length?chartSVG(pts,{xlabel:'σn (kg/cm²)',ylabel:'τ (kg/cm²)',line,color:'#6b4a33',zero:true}):''}</div>`}
+  const g=document.getElementById('sh-geo');if(g){const G=shGeom(cur);g.innerHTML=G.V?`حجم قالب: <b>${r3(G.V,0)}</b> cm³${G.dry!=null?` · وزن خاک خشک لازم: <b>${r3(G.dry,1)}</b> g`:''}${G.water!=null?` · وزن آب لازم: <b>${r3(G.water,1)}</b> g`:''}`:''}
+  ['b','a'].forEach(k=>{const e=document.getElementById('mw-'+k);if(e){const w=wCalc(cur.mw[k]);e.innerHTML=w==null?'—':`<b>${r3(w,1)}</b>`}})}
+function shMold(){const t=cur;const cands=Object.values(MOLD_SPEED);if(!t.speed||cands.includes(t.speed)){t.speed=MOLD_SPEED[t.mold];save()}render()}
+function shRowAdd(){cur.rows.push({s:'',t:''});save();render()}
+function shRowDel(i){if(cur.rows.length<=1)return;cur.rows.splice(i,1);save();render()}
+
+/* =================== CONSOLIDATION: calculation =================== */
+function sp(t,s){const kg=num(s.kg),d=num(t.dia),lev=num(t.lev)||10;if(kg==null||!d)return null;const A=3.14*d*d/4/100;return kg*lev/A}
+function overburden(p,t){
+  const gw=num(p.gwt),gww=num(t.gw)??1;let z=0,sum=0;const rows=[];
+  const seg=(name,h,g)=>{if(h==null||g==null||h<=0)return;const z1=z,z2=z+h;let a=h,b=0;
+    if(gw!=null){a=Math.max(0,Math.min(z2,gw)-z1);b=Math.max(0,z2-Math.max(z1,gw))}
+    const c=a*g+b*(g-gww);sum+=c;rows.push({name,z1,z2,g,gp:g-gww,a,b,c});z=z2};
+  (t.ov||[]).forEach((l,i)=>seg('لایه '+(i+1),num(l.h),num(l.g)));
+  const top=z,H=num(t.H),gl=num(t.gl);
+  if(H>0&&gl!=null)seg('نیمهٔ بالایی لایهٔ تحکیم',H/2,gl);
+  return{top,zm:H>0?top+H/2:null,po:sum/10,rows,ok:H>0&&gl!=null,gw}}
+function csE(t){
+  const gd=num(t.gd),gs=num(t.gs);let e0=num(t.e0);if(e0==null&&gd&&gs)e0=gs/gd-1;
+  return{e0,e:t.steps.map(s=>{
+    if(t.mode==='d')return num(s.e);
+    const R=num(s.fin),R0=num(t.r0),h0=num(t.h0);if(R==null||R0==null||!h0||e0==null)return null;
+    const dir=t.dir==='کاهشی'?-1:1;return e0-dir*(R-R0)*0.01*(1+e0)/h0})}}
+function spline(xs,ys){const n=xs.length,h=[],a=ys.slice(),c=new Array(n).fill(0),b=[],d=[];
+  for(let i=0;i<n-1;i++)h[i]=xs[i+1]-xs[i];
+  const al=[0];for(let i=1;i<n-1;i++)al[i]=3/h[i]*(a[i+1]-a[i])-3/h[i-1]*(a[i]-a[i-1]);
+  const l=[1],mu=[0],z=[0];for(let i=1;i<n-1;i++){l[i]=2*(xs[i+1]-xs[i-1])-h[i-1]*mu[i-1];mu[i]=h[i]/l[i];z[i]=(al[i]-h[i-1]*z[i-1])/l[i]}
+  for(let j=n-2;j>=0;j--){c[j]=z[j]-mu[j]*c[j+1];b[j]=(a[j+1]-a[j])/h[j]-h[j]*(c[j+1]+2*c[j])/3;d[j]=(c[j+1]-c[j])/(3*h[j])}
+  return x=>{let i=0;while(i<n-2&&x>xs[i+1])i++;const dx=x-xs[i];return{y:a[i]+b[i]*dx+c[i]*dx*dx+d[i]*dx**3,y1:b[i]+2*c[i]*dx+3*d[i]*dx*dx,y2:2*c[i]+6*d[i]*dx}}}
+function casagrande(L){
+  if(L.length<4)return null;
+  const pts=L.slice().sort((a,b)=>a.x-b.x);const xs=pts.map(p=>p.x),es=pts.map(p=>p.e);
+  const x0=xs[0],x1=xs[xs.length-1],emin=Math.min(...es),emax=Math.max(...es);if(x1<=x0||emax<=emin)return null;
+  const SX=1.6/(x1-x0),SE=1/(emax-emin);const S=spline(xs,es);
+  let best=-1,bx=null;const N=600;
+  for(let i=Math.round(N*.03);i<=Math.round(N*.97);i++){const x=x0+(x1-x0)*i/N,v=S(x);const d1=v.y1*SE/SX,d2=v.y2*SE/(SX*SX);const k=Math.abs(d2)/Math.pow(1+d1*d1,1.5);if(k>best){best=k;bx=x}}
+  const v=S(bx);const mt=v.y1*SE/SX;const mb=Math.tan(Math.atan(mt)/2);
+  const a=pts[pts.length-2],b=pts[pts.length-1];const mv=((b.e-a.e)*SE)/((b.x-a.x)*SX);
+  const X=(bx-x0)*SX,E=(v.y-emin)*SE,Xa=(b.x-x0)*SX,Ea=(b.e-emin)*SE;
+  if(Math.abs(mb-mv)<1e-9)return null;
+  const xi=(Ea-E+mb*X-mv*Xa)/(mb-mv);const lx=xi/SX+x0;
+  if(!isFinite(lx)||lx<bx-1e-9||lx>x1+1)return null;return Math.pow(10,lx)}
+function csResults(p,t){
+  const ov=overburden(p,t),E=csE(t);const L=[],U=[];
+  t.steps.forEach((s,i)=>{const pr=sp(t,s),e=E.e[i];if(pr>0&&e!=null)(s.k==='U'?U:L).push({x:Math.log10(pr),e,p:pr})});
+  let Cc=null,Cr=null,Pc=null;
+  if(L.length>=2){const a=L[L.length-2],b=L[L.length-1];if(b.x>a.x)Cc=(a.e-b.e)/(b.x-a.x)}
+  if(U.length&&L.length){const mx=L.reduce((m,q)=>q.p>m.p?q:m,L[0]),en=U[U.length-1];if(mx.x>en.x)Cr=(en.e-mx.e)/(mx.x-en.x)}
+  Pc=casagrande(L);
+  const ccF=num(t.cc)??Cc,crF=num(t.cr)??Cr,pcF=num(t.pc)??Pc;
+  const ocr=pcF!=null&&ov.po>0?pcF/ov.po:null;
+  return{ov,E,L,U,Cc,Cr,Pc,ccF,crF,pcF,ocr}}
+function tmin(l){const m=String(l).trim().match(/^([\d.]+)\s*(s|sec|min|h|hr)?/i);if(!m)return null;const v=parseFloat(m[1]),u=(m[2]||'min').toLowerCase();return u[0]==='s'?v/60:u[0]==='h'?v*60:v}
+function csExpected(t,R){
+  const e0=R.E.e0,h0=num(t.h0),r0=num(t.r0)??0,t90=num(t.t90)||20,dir=t.dir==='کاهشی'?-1:1;if(e0==null||!h0)return null;
+  const fin=R.E.e.map(e=>e==null?null:r0+dir*(e0-e)*h0/(1+e0)/0.01);
+  const Uf=x=>{const T=0.848*x/t90;return T<=0.2827?Math.sqrt(4*T/Math.PI):1-(8/(Math.PI**2))*Math.exp(-(Math.PI**2)*T/4)};
+  const times=t.times.map(tmin);let prev=r0;
+  const cols=t.steps.map((s,j)=>{if(fin[j]==null)return null;const a=prev,b=fin[j];prev=b;return times.map(m=>m==null?null:Math.round(a+(b-a)*(m<=0?0:Math.min(1,Uf(m)))))});
+  return cols.some(c=>c)?cols:null}
+const OCR_TXT=o=>o==null?'':o<0.95?'OCR<1 : تحکیم‌نیافته (Bowles)':o<=1.05?'OCR≈1 : عادی تحکیم‌یافته':o<=3?'OCR 1–3 : کمی پیش‌تحکیم‌یافته':'OCR>3 : به‌شدت پیش‌تحکیم‌یافته';
+
+/* =================== CONSOLIDATION: form =================== */
+function viewConsol(p,id){if(!p)throw new Error('پروژه پیدا نشد');const t=p.consol.find(x=>x.id===id);if(!t)throw new Error('آزمایش پیدا نشد');cur=t;curSave=()=>save();window._cp=p;
+  const isT=t.mode==='t';
+  const ovrows=(t.ov||[]).map((l,i)=>`<div class="rowx"><span class="n">${i+1}</span><input data-k="ov.${i}.h" data-on="csCalc" value="${esc(l.h)}" inputmode="decimal" placeholder="ضخامت h (m)"><input data-k="ov.${i}.g" data-on="csCalc" value="${esc(l.g)}" inputmode="decimal" placeholder="γ (t/m³)"></div>`).join('');
+  const steps=t.steps.map((s,j)=>`<div class="rowx" style="align-items:flex-end"><span class="n">${j+1}</span>
+    <div style="flex:1"><label style="margin-top:0">${U('بار (kg)')}</label><input data-k="steps.${j}.kg" data-on="csCalc" value="${esc(s.kg)}" inputmode="decimal"></div>
+    <div style="flex:1"><label style="margin-top:0">نوع</label><select data-k="steps.${j}.k" data-on="csCalc"><option value="L" ${s.k==='L'?'selected':''}>بارگذاری</option><option value="U" ${s.k==='U'?'selected':''}>باربرداری</option></select></div>
+    <div style="flex:1"><label style="margin-top:0">${isT?U('قرائت ۲۴h (0.01 mm)'):'e مورد انتظار'}</label>${isT?`<input data-k="steps.${j}.fin" data-on="csCalc" value="${esc(s.fin)}" inputmode="decimal">`:`<input data-k="steps.${j}.e" data-on="csCalc" value="${esc(s.e)}" inputmode="decimal">`}</div>
+    <div style="width:46px;text-align:center"><label style="margin-top:0">p</label><b id="sp-${j}" style="font-size:13px">—</b></div>
+    ${isT?`<div style="width:46px;text-align:center"><label style="margin-top:0">e</label><b id="se-${j}" style="font-size:13px">—</b></div>`:''}
+    <button class="xs" onclick="csStepDel(${j})">×</button></div>`).join('');
+  return head(T_NAME.c+' — '+MODE_NAME[t.mode]+' — نمونه '+(t.sample||''),`#/p/${p.id}/c/${t.mode}`,`<button onclick="location.hash='#/print/${p.id}/c/${t.id}/${t.mode}'">پیش‌نویس</button>`)+`<main>
+  <div class="banner">${isT?'ثبت قرائت واقعی ساعت در پایان هر مرحله (۲۴ ساعت) — e، Cc، Cr و p′c از روی آن‌ها محاسبه می‌شود.':'پیش‌نویس کنترلی — e و مقادیر مورد انتظار برای کنترل بازهٔ نتایج؛ نتیجهٔ آزمایش واقعی نیست.'}</div>
+  <div class="card"><h3>مشخصات نمونه</h3>
+  <div class="row">${F('شمارهٔ نمونه','sample',{type:'int'})}${F('نام گمانه','borehole',{type:'bh'})}</div>
+  ${F('نوع نمونه','stype',{type:'sel',opts:['دست‌خورده','دست‌نخورده']})}
+  <div class="row">${F('γd (gr/cm³)','gd',{on:'csCalc'})}${F('w %','w')}</div>
+  <div class="row">${F('SR %','S')}${F('Gs','gs',{on:'csCalc'})}</div>
+  <div class="row">${F('e₀ (خالی = از Gs و γd)','e0',{on:'csCalc'})}${F('تاریخ','date',{type:'txt'})}</div>
+  <div class="row">${F('حد روانی wL','ll',{on:'csPI'})}${F('حد خمیری wP','pl',{on:'csPI'})}${F('شاخص Ip','pi')}</div>
+  <div class="row">${F('قطر قالب (mm)','dia',{on:'csCalc'})}${F('ارتفاع اولیه H₀ (mm)','h0',{on:'csCalc'})}${F('ضریب اهرم','lev',{on:'csCalc'})}</div>
+  <div class="row">${F('قرائت اولیهٔ ساعت (0.01 mm)','r0',{on:'csCalc'})}${F('جهت قرائت ساعت','dir',{type:'sel',opts:['افزایشی','کاهشی'],on:'csCalc'})}</div>
+  <div class="hint">«افزایشی» یعنی با نشست نمونه عدد ساعت بیشتر می‌شود.</div>
+  ${isT?'':`${F('t90 فرضی هر مرحله (min)','t90')}<div class="hint">جدول زمان–قرائت مورد انتظار با منحنی نظری ترزاقی ساخته می‌شود و در «پیش‌نویس» چاپ می‌شود.</div>`}
+  </div>
+  <div class="card"><h3>فشار سربار ${SYM("p′o",'')}</h3>
+  <div class="hint" style="margin-bottom:6px">سطح آب زیرزمینی از مشخصات پروژه: <b>${p.gwt?esc(p.gwt)+' m':'ثبت نشده'}</b> — زیر آن γ′ = γ − γw استفاده می‌شود.</div>
+  <div class="row">${F('ضخامت لایهٔ تحکیم H (m)','H',{on:'csCalc'})}${F('γ لایهٔ تحکیم (t/m³)','gl',{on:'csCalc'})}</div>
+  <div class="row">${F('γw (t/m³)','gw',{on:'csCalc'})}${F('تعداد لایه‌های بالای لایهٔ تحکیم','nov',{on:'csNov'})}</div>
+  ${ovrows?`<div class="rowx hdr"><span class="n"></span><span>ضخامت h (m)</span><span>γ (t/m³)</span></div>${ovrows}`:''}
+  <div id="cs-ov" style="margin-top:6px"></div></div>
+  <div class="card"><h3>پله‌های بارگذاری و باربرداری</h3><div class="hint" style="margin-bottom:6px">بار روی آویز بر حسب kg؛ فشار p (kg/cm²) از سطح قالب و ضریب اهرم محاسبه می‌شود. بار صفر = تورم.</div>${steps}<button class="btn alt sm" onclick="csStepAdd()">+ پله</button></div>
+  <div class="card res"><h3>نتایج</h3><div id="cs-out"></div>
+  <div class="hint" style="margin-top:6px">در صورت نیاز مقدار محاسبه‌شده را با عدد دستی جایگزین کنید (خالی = محاسبهٔ خودکار):</div>
+  <div class="row">${F('Cc (دستی)','cc',{on:'csCalc'})}${F('Cr (دستی)','cr',{on:'csCalc'})}${F("p′c (دستی)",'pc',{on:'csCalc'})}</div></div>
+  <div class="card"><h3>امضا و توضیحات</h3>
+  <div class="row">${F('تنظیم‌کننده','preparer',{type:'txt'})}${isT?F('آزمایش‌کننده','tester',{type:'txt'}):''}</div>
+  ${F('توضیحات','notes',{type:'area'})}</div>
+  ${saveBar(`#/p/${p.id}/c/${t.mode}`,p.id,'c',t.id,t.mode)}</main>`}
+function csCalc(){if(!cur||!cur.steps)return;const p=window._cp,R=csResults(p,cur);
+  const ov=R.ov;const o=document.getElementById('cs-ov');
+  if(o)o.innerHTML=ov.rows.length?`<div class="scroll"><table class="grid" style="width:100%"><tr><th></th><th>از–تا (m)</th><th>γ</th><th>بالای آب</th><th>زیر آب (γ′)</th><th>t/m²</th></tr>${ov.rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r3(r.z1,2)}–${r3(r.z2,2)}</td><td>${r3(r.g,2)}</td><td>${r3(r.a,2)}</td><td>${r3(r.b,2)}×${r3(r.gp,2)}</td><td>${r3(r.c,2)}</td></tr>`).join('')}</table></div>
+  <div class="row" style="margin-top:6px"><div class="out"><small>${U('عمق آزمایش z (m)')}</small><b>${r3(ov.zm,2)||'—'}</b></div><div class="out"><small>${SYM('p′o','kg/cm²')}</small><b>${r3(ov.po,3)||'—'}</b></div></div>`:'<div class="hint">ضخامت و γ لایهٔ تحکیم را وارد کنید.</div>';
+  cur.steps.forEach((s,j)=>{const e=document.getElementById('se-'+j);if(e)e.textContent=R.E.e[j]==null?'—':r3(R.E.e[j],3);const q=document.getElementById('sp-'+j);if(q){const v=sp(cur,s);q.textContent=v==null?'—':r3(v,3)}});
+  const out=document.getElementById('cs-out');if(out)out.innerHTML=`<div class="row"><div class="out"><small>${SYM('Cc','')}</small><b>${r3(R.ccF)||'—'}</b></div><div class="out"><small>${SYM('Cr','')}</small><b>${r3(R.crF)||'—'}</b></div></div>
+  <div class="row" style="margin-top:6px"><div class="out"><small>${SYM('p′c','kg/cm²')}</small><b>${r3(R.pcF,3)||'—'}</b></div><div class="out"><small>${SYM('p′o','kg/cm²')}</small><b>${r3(ov.po,3)||'—'}</b></div><div class="out" style="background:var(--pri);color:#fff"><small style="color:#fff">OCR = p′c / p′o</small><b>${r3(R.ocr,2)||'—'}</b></div></div>
+  <div class="hint">${OCR_TXT(R.ocr)}${R.E.e0!=null?` · e₀ = ${r3(R.E.e0,3)}`:''}${R.Pc!=null&&num(cur.pc)==null?` · p′c به روش Casagrande خودکار تخمین زده شد (قابل بازبینی روی نمودار)`:''}</div>
+  <div style="direction:ltr;overflow:auto">${(()=>{const ep=cur.steps.map((s,i)=>({x:sp(cur,s),y:R.E.e[i]})).filter(q=>q.x>0&&q.y!=null);return ep.length>1?chartSVG(ep,{xlabel:"log p′ (kg/cm²)",ylabel:'e',log:true,join:true,color:'#1b78b5'}):''})()}</div>`}
+function csNov(el){const t=cur;let n=Math.max(0,Math.min(10,Math.round(num(t.nov)||0)));t.ov=t.ov||[];while(t.ov.length<n)t.ov.push({h:'',g:''});t.ov.length=n;save();render()}
+function csPI(){const t=cur;if(!t._piTouched){const a=num(t.ll),b=num(t.pl);if(a!=null&&b!=null){t.pi=String(Math.round((a-b)*10)/10);const el=document.querySelector('[data-k="pi"]');if(el)el.value=t.pi;save()}}}
+function csStepAdd(){cur.steps.push({kg:'',k:'L',e:'',fin:''});save();render()}
+function csStepDel(j){if(cur.steps.length<=1)return;cur.steps.splice(j,1);save();render()}
+
+/* =================== charts =================== */
+function chartSVG(pts,o){ // pts [{x,y}], o:{xlabel,ylabel,log,line:[[x1,y1],[x2,y2]],color}
+  const W=360,H=210,L=46,R=12,T=12,B=36;
+  if(!pts.length)return '';
+  let xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+  if(o.line){xs=xs.concat(o.line.map(p=>p[0]));ys=ys.concat(o.line.map(p=>p[1]))}
+  let x0,x1,y0=Math.min(0,...ys),y1=Math.max(...ys);
+  const fx=o.log?Math.log10:(v=>v);
+  if(o.log){x0=Math.floor(Math.log10(Math.min(...xs)));x1=Math.ceil(Math.log10(Math.max(...xs)));if(x1<=x0)x1=x0+1}else{x0=0;x1=Math.max(...xs)*1.1||1}
+  if(!o.zero){y0=Math.min(...ys);const m=(y1-y0)*.1||.1;y0-=m;y1+=m}else y1*=1.1;
+  if(y1===y0)y1=y0+1;
+  const X=v=>L+(fx(v)-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="direction:ltr" font-family="Tahoma,Arial" font-size="9"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="#fff" stroke="#888"/>`;
+  for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4,y=Y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#ddd"/><text x="${L-4}" y="${y+3}" text-anchor="end">${(Math.round(v*1000)/1000)}</text>`}
+  if(o.log){for(let d=x0;d<=x1;d++){const x=L+(d-x0)/(x1-x0)*(W-L-R);s+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" stroke="#ddd"/><text x="${x}" y="${H-B+11}" text-anchor="middle">${Math.pow(10,d)}</text>`}}
+  else for(let i=0;i<=4;i++){const v=x1*i/4,x=X(v);s+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" stroke="#ddd"/><text x="${x}" y="${H-B+11}" text-anchor="middle">${Math.round(v*100)/100}</text>`}
+  s+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" font-size="10">${o.xlabel}</text><text x="10" y="${(T+H-B)/2}" text-anchor="middle" font-size="10" transform="rotate(-90 10 ${(T+H-B)/2})">${o.ylabel}</text>`;
+  const c=o.color||'#000';
+  if(o.line)s+=`<line x1="${X(o.line[0][0])}" y1="${Y(o.line[0][1])}" x2="${X(o.line[1][0])}" y2="${Y(o.line[1][1])}" stroke="${c}" stroke-width="1.2" stroke-dasharray="4 2"/>`;
+  if(o.join&&pts.length>1)s+=`<polyline fill="none" stroke="${c}" stroke-width="1.2" points="${pts.map(p=>X(p.x)+','+Y(p.y)).join(' ')}"/>`;
+  s+=pts.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3" fill="${c}"/>`).join('');
+  return s+'</svg>'}
+
+/* =================== print drafts =================== */
+function viewPrint(p,t,id,mode){if(!p)throw new Error('پروژه پیدا نشد');
+  const arr=arrOf(p,t).filter(x=>x.mode===mode);const list=id==='all'?arr:arr.filter(x=>x.id===id);if(!list.length)throw new Error('موردی برای نمایش نیست');
+  const back=id==='all'?`#/p/${p.id}/${t}/${mode}`:`#/p/${p.id}/${t}/${mode}/${id}`;
+  return `<div class="dtool noprint"><button class="btn alt" onclick="location.hash='${back}'">‹ بازگشت</button><button class="btn" style="background:#fff;color:var(--pri)" onclick="printDraft()">چاپ / PDF</button><button class="btn alt" onclick="shareDraft()">ارسال فایل</button></div>`+
+  list.map(x=>t==='s'?(mode==='d'?shearCtl(p,x):shearRes(p,x)):(mode==='d'?consolCtl(p,x):consolRes(p,x))).join('')+
+  `<div class="noprint" style="text-align:center;color:var(--mut);font-size:12px;padding:6px 14px 40px">«چاپ / PDF»: در پنجرهٔ چاپ، اشتراک‌گذاری یا ذخیره در Files را بزنید. اگر چاپ باز نشد، «ارسال فایل» یک فایل HTML می‌دهد که در Safari باز و چاپ می‌شود.</div>`}
+function printDraft(){let fired=false;const h=()=>{fired=true};window.addEventListener('beforeprint',h,{once:true});
+  try{window.print()}catch(e){}
+  setTimeout(()=>{window.removeEventListener('beforeprint',h);if(!fired)printFallback()},1000)}
+function draftHTML(){const papers=[...document.querySelectorAll('.paper')].map(e=>e.outerHTML).join('');if(!papers)return null;
+  const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
+  return `<!doctype html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پیش‌نویس</title><style>${css}</style></head><body class="${document.body.className}">${papers}</body></html>`}
+function openDraftTab(){const h=draftHTML();if(!h)return;const url=URL.createObjectURL(new Blob([h],{type:'text/html'}));const w=window.open(url,'_blank');if(!w)location.href=url}
+function printFallback(){const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="box"><p><b>پنجرهٔ چاپ باز نشد.</b><br><small>در برنامهٔ نصب‌شده روی iPhone گاهی چاپ مستقیم بسته است. یکی از دو راه را بزنید:</small></p><button class="btn block" id="a" style="margin-bottom:8px">باز کردن پیش‌نویس در برگهٔ جدید</button><button class="btn alt block" id="b" style="margin-bottom:8px">ارسال / ذخیرهٔ فایل پیش‌نویس</button><p style="font-size:12px;color:#555;margin:0 0 10px">در برگهٔ جدید: دکمهٔ Share ← Print ← با دو انگشت روی پیش‌نمایش زوم کنید ← Share ← Save to Files (PDF).</p><button class="btn alt block" id="c">بستن</button></div>`;
+  document.body.appendChild(m);m.querySelector('#a').onclick=()=>{m.remove();openDraftTab()};m.querySelector('#b').onclick=()=>{m.remove();shareDraft()};m.querySelector('#c').onclick=()=>m.remove()}
+function shareDraft(){const h=draftHTML();if(!h){toast('پیش‌نویسی برای ارسال نیست');return}shareBlob(new Blob([h],{type:'text/html'}),'draft-'+today().replace(/\//g,'-')+'.html','text/html')}
+const dv=v=>(v===''||v==null)?'&nbsp;':esc(v);
+const kv=(l,v,c='')=>`<td class="k">${U(l)}</td><td class="v ${c}">${dv(v)}</td>`;
+function genHead(p,title,sub,t){return `<div class="band"></div><div class="top3"><span class="pd">${U('تاریخ: ')}${dv(t.date)}</span><h2>${esc(p.company||'—')}</h2><span class="pd"></span></div><h3>${title}</h3><h3 class="lat">${sub}</h3>
+ ${t.mode==='d'?'<div class="ctl">پیش‌نویس کنترلی — مقادیر مورد انتظار جهت کنترل بازهٔ نتایج؛ نتیجهٔ آزمایش واقعی نیست</div>':''}
+ <table class="info hd"><colgroup><col style="width:11%"><col style="width:41%"><col style="width:11%"><col style="width:12%"><col style="width:11%"><col style="width:14%"></colgroup><tr>${kv('نام مالک',p.owner)}${kv('شماره کار',p.job)}${kv('نام گمانه',t.borehole||p.borehole)}</tr></table>`}
+function sigs(t){if(t.mode==='d')return `<div class="sig"><div><b>تنظیم‌کننده (برآورد کنترلی)</b>${esc(t.preparer||'')}</div></div><div class="warn">این برگه جای آزمایش‌کننده و مهر ندارد و به‌عنوان نتیجهٔ آزمایش واقعی قابل استفاده نیست.</div>`;
+  return `<div class="sig"><div><b>تنظیم‌کننده</b>${esc(t.preparer||'')}</div><div><b>آزمایش‌کننده</b>${esc(t.tester||'')}</div><div><b>مهر و امضا</b></div></div>`}
+const notesBlock=t=>t.notes?`<div class="sec">توضیحات</div><div style="padding:2px;white-space:pre-wrap">${esc(t.notes)}</div>`:'';
+function shResTable(t,R){const n=R.rows.length;
+  return `<table class="resT"><tr><td class="k">${U('σn (kg/cm²)')}</td>${R.rows.map(r=>`<td>${dv(r3(r.s))}</td>`).join('')}<td class="k" rowspan="2">${U('c (kg/cm²)')}</td><td class="bigv" rowspan="2">${dv(r3(R.c))}</td><td class="k" rowspan="2">${U('φ (درجه)')}</td><td class="bigv" rowspan="2">${dv(r3(R.phi,1))}</td></tr>
+  <tr><td class="k">${U('τ (kg/cm²)')}</td>${R.rows.map(r=>`<td><b>${dv(r3(r.tau))}</b></td>`).join('')}</tr></table>`}
+function shInfo(t,G){return `<table class="info"><tr>${kv('شمارهٔ نمونه',t.sample)}${kv('عمق لایه (m)',(t.d1||t.d2)?(t.d1||'')+' – '+(t.d2||''):'')}${kv('نوع نمونه',t.stype)}${kv('γd (gr/cm³)',t.gamma)}</tr>
+  <tr>${kv('نوع قالب (cm)',t.mold,'lat')}${kv('سرعت (mm/min)',t.speed)}${kv('w % (قبل)',r3(G.wb!=null?G.wb:num(t.w1),1))}${kv('w % (بعد)',r3(G.wa!=null?G.wa:num(t.w2),1))}</tr></table>`}
+function shearCtl(p,t){
+  const R=shCompute(t),G=shGeom(t);
+  const cols=R.rows.map(r=>shExpected(t,r)||[]);const nrow=Math.max(1,...cols.map(c=>c.length));
+  const mwr=(l,k,w)=>`<tr><th>${l}</th><td>${dv(t.mw[k].no)}</td><td>${dv(t.mw[k].empty)}</td><td>${dv(t.mw[k].dry)}</td><td>${dv(t.mw[k].wet)}</td><td><b>${dv(r3(w,1))}</b></td></tr>`;
+  return `<div class="paper pshear">${genHead(p,'پیش‌نویس کنترلی آزمایش برش مستقیم','(ASTM D3080) Direct Shear Test',t)}
+  ${shInfo(t,G)}
+  <table class="info"><tr>${kv('حجم قالب (cm³)',r3(G.V,0))}${kv('وزن خاک خشک لازم (g)',r3(G.dry,1))}${kv('وزن آب لازم (g)',r3(G.water,1))}${kv('ضریب قرائت نیرو (kg)',t.kf)}</tr></table>
+  <table class="rd"><tr><th>${U('تعیین رطوبت (ASTM D2216)')}</th><th>شمارهٔ ظرف</th><th>${U('وزن ظرف (g)')}</th><th>${U('ظرف + خشک (g)')}</th><th>${U('ظرف + مرطوب (g)')}</th><th>w %</th></tr>${mwr('قبل از آزمایش','b',G.wb)}${mwr('بعد از آزمایش','a',G.wa)}</table>
+  ${shResTable(t,R)}
+  <div class="sec">${U(`قرائت‌های مورد انتظار — برآوردی از منحنی تنش–کرنش ${t.shape||'بدون پیک'} (اندازه‌گیری نشده) · قالب ${t.mold} cm · پایان در ε = ${t.term}٪`)}</div>
+  <table class="rd"><tr><th rowspan="2">#</th>${t.rows.map(r=>`<th colspan="4">σn = ${esc(r.s||'')} kg/cm²</th>`).join('')}</tr><tr>${t.rows.map(()=>`<th>ΔL</th><th>نیرو</th><th>ε%</th><th>τ</th>`).join('')}</tr>
+  ${Array.from({length:nrow},(_,k)=>`<tr><td>${k+1}</td>${cols.map(c=>{const x=c[k];return x?`<td>${dv(x.dl)}</td><td>${dv(x.f)}</td><td>${r3(x.eps,2)}</td><td ${x.peak?'class="pk"':''}>${r3(x.tau,3)}</td>`:'<td>&nbsp;</td><td></td><td></td><td></td>'}).join('')}</tr>`).join('')}</table>
+  ${notesBlock(t)}${sigs(t)}</div>`}
+function shearRes(p,t){
+  const R=shCompute(t),G=shGeom(t);
+  const pts=R.pts.map(q=>({x:q.s,y:q.tau}));
+  const line=(R.c!=null&&pts.length)?(()=>{const xm=Math.max(...pts.map(q=>q.x))*1.1,m=Math.tan(R.phi*Math.PI/180);return[[0,R.c],[xm,R.c+m*xm]]})():null;
+  return `<div class="paper pshear">${genHead(p,'نتیجهٔ آزمایش برش مستقیم','(ASTM D3080) Direct Shear Test',t)}
+  ${shInfo(t,G)}
+  <div class="sec">نتایج</div>
+  ${shResTable(t,R)}
+  <div class="hint2">برازش خط τ = c + σn·tanφ به روش کمترین مربعات${R.r2!=null?' — R² = '+r3(R.r2,3):''}</div>
+  <div class="gwrap">${pts.length?chartSVG(pts,{xlabel:'σn (kg/cm²)',ylabel:'τ (kg/cm²)',line,color:'#6b4a33',zero:true}):''}</div>
+  ${notesBlock(t)}${sigs(t)}</div>`}
+function csInfo(p,t,R){return `<table class="info"><tr>${kv('شمارهٔ نمونه',t.sample)}${kv('عمق آزمایش z (m)',r3(R.ov.zm,2))}${kv('نوع نمونه',t.stype)}${kv('γd (gr/cm³)',t.gd)}</tr>
+  <tr>${kv('w %',t.w)}${kv('SR %',t.S)}${kv('Gs',t.gs)}${kv('e₀',r3(R.E.e0))}</tr>
+  <tr>${kv('wL',t.ll)}${kv('wP',t.pl)}${kv('Ip',t.pi)}${kv('قطر × H₀ (mm)',(t.dia||'')+' × '+(t.h0||''),'lat')}</tr></table>`}
+function csOv(p,t,R){return R.ov.rows.length?`<div class="sec">${U('فشار سربار p′o')} — ${U('سطح آب: ')}${p.gwt?esc(p.gwt)+' m':'ثبت نشده'} · γw = ${dv(t.gw)}</div><table class="rd"><tr><th></th><th>از (m)</th><th>تا (m)</th><th>γ</th><th>γ′</th><th>بالای آب (m)</th><th>زیر آب (m)</th><th>${U('γ·h (t/m²)')}</th></tr>${R.ov.rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r3(r.z1,2)}</td><td>${r3(r.z2,2)}</td><td>${r3(r.g,2)}</td><td>${r3(r.gp,2)}</td><td>${r3(r.a,2)}</td><td>${r3(r.b,2)}</td><td>${r3(r.c,2)}</td></tr>`).join('')}</table>`:''}
+function csResT(R){return `<table class="info"><tr>${kv('p′o (kg/cm²)',r3(R.ov.po,3))}${kv('p′c (kg/cm²)',r3(R.pcF,3))}${kv('OCR = p′c/p′o',r3(R.ocr,2))}${kv('Cc',r3(R.ccF))}${kv('Cr',r3(R.crF))}</tr></table><div class="hint2">${esc(OCR_TXT(R.ocr))}</div>`}
+function csChart(t,R){const ep=t.steps.map((s,i)=>({x:sp(t,s),y:R.E.e[i]})).filter(q=>q.x>0&&q.y!=null);return ep.length>1?`<div class="gwrap">${chartSVG(ep,{xlabel:'log p′ (kg/cm²)',ylabel:'e',log:true,join:true,color:'#1b78b5'})}</div>`:''}
+function consolCtl(p,t){
+  const R=csResults(p,t),EX=csExpected(t,R);
+  return `<div class="paper pconsol">${genHead(p,'پیش‌نویس کنترلی آزمایش تحکیم یک‌بعدی','(ASTM D2435) One-Dimensional Consolidation Test',t)}
+  ${csInfo(p,t,R)}${csOv(p,t,R)}
+  ${EX?`<div class="sec">${U(`قرائت‌های مورد انتظار (0.01 mm) — برآوردی با منحنی نظری ترزاقی، t90 فرضی = ${t.t90} min (اندازه‌گیری نشده)`)}</div>
+  <table class="rd"><tr><th>بار (kg)</th>${t.steps.map((s,j)=>EX[j]?`<th>${dv(s.kg)}${s.k==='U'?' ↓':''}</th>`:'').join('')}</tr><tr><th>${U('p (kg/cm²)')}</th>${t.steps.map((s,j)=>EX[j]?`<th>${dv(r3(sp(t,s),3))}</th>`:'').join('')}</tr>
+  ${t.times.map((tm,i)=>`<tr><td><b>${esc(tm)}</b></td>${t.steps.map((s,j)=>EX[j]?`<td>${dv(EX[j][i])}</td>`:'').join('')}</tr>`).join('')}<tr><th>e</th>${t.steps.map((s,j)=>EX[j]?`<th>${dv(r3(R.E.e[j]))}</th>`:'').join('')}</tr></table>`:'<div class="warn">برای ساخت جدول قرائت‌ها، γd و Gs (یا e₀)، H₀ و e مورد انتظار پله‌ها را وارد کنید.</div>'}
+  <div class="sec">نتایج</div>${csResT(R)}${csChart(t,R)}
+  ${notesBlock(t)}${sigs(t)}</div>`}
+function consolRes(p,t){
+  const R=csResults(p,t);
+  return `<div class="paper pconsol">${genHead(p,'نتیجهٔ آزمایش تحکیم یک‌بعدی','(ASTM D2435) One-Dimensional Consolidation Test',t)}
+  ${csInfo(p,t,R)}${csOv(p,t,R)}
+  <div class="sec">پله‌های بار</div>
+  <table class="rd"><tr><th>#</th>${t.steps.map((s,j)=>`<th>${j+1}</th>`).join('')}</tr>
+  <tr><th>${U('بار (kg)')}</th>${t.steps.map(s=>`<td>${dv(s.kg)}</td>`).join('')}</tr><tr><th>${U('p (kg/cm²)')}</th>${t.steps.map(s=>`<td>${dv(r3(sp(t,s),3))}</td>`).join('')}</tr>
+  <tr><th>نوع</th>${t.steps.map(s=>`<td>${s.k==='U'?'باربرداری':'بارگذاری'}</td>`).join('')}</tr><tr><th>${U('قرائت ۲۴h (0.01 mm)')}</th>${t.steps.map(s=>`<td>${dv(s.fin)}</td>`).join('')}</tr><tr><th>e</th>${t.steps.map((s,j)=>`<td><b>${dv(r3(R.E.e[j]))}</b></td>`).join('')}</tr></table>
+  <div class="hint2">قرائت اولیه (${esc(t.dir)}): ${dv(t.r0)}</div>
+  <div class="sec">نتایج</div>${csResT(R)}${csChart(t,R)}
+  ${notesBlock(t)}${sigs(t)}</div>`}
+
+/* =================== project report (real tests only) =================== */
+function viewReport(p){if(!p)throw new Error('پروژه پیدا نشد');
+  const S=p.shear.filter(x=>x.mode==='t'),C=p.consol.filter(x=>x.mode==='t');
+  const sRows=S.map((t,i)=>{const R=shCompute(t),G=shGeom(t);return `<tr><td>${i+1}</td><td>${dv(t.sample)}</td><td>${dv(t.borehole)}</td><td>${dv((t.d1||t.d2)?(t.d1||'')+'–'+(t.d2||''):'')}</td><td class="lat">${dv(t.mold)}</td><td>${dv(t.stype)}</td><td>${dv(t.gamma)}</td><td>${dv(r3(G.wb!=null?G.wb:num(t.w1),1))}</td><td>${R.rows.map(r=>dv(r3(r.s))).join(' / ')}</td><td>${R.rows.map(r=>dv(r3(r.tau))).join(' / ')}</td><td><b>${dv(r3(R.c))}</b></td><td><b>${dv(r3(R.phi,1))}</b></td></tr>`}).join('');
+  const cRows=C.map((t,i)=>{const R=csResults(p,t);return `<tr><td>${i+1}</td><td>${dv(t.sample)}</td><td>${dv(t.borehole)}</td><td>${dv(r3(R.ov.zm,2))}</td><td>${dv(t.stype)}</td><td>${dv(t.gd)}</td><td>${dv(t.w)}</td><td>${dv(t.gs)}</td><td>${dv(r3(R.E.e0,3))}</td><td>${dv(r3(R.ov.po,3))}</td><td><b>${dv(r3(R.pcF,3))}</b></td><td><b>${dv(r3(R.ocr,2))}</b></td><td>${dv(r3(R.ccF))}</td><td>${dv(r3(R.crF))}</td></tr>`}).join('');
+  return `<div class="dtool noprint"><button class="btn alt" onclick="location.hash='#/p/${p.id}'">‹ بازگشت</button><button class="btn" style="background:#fff;color:var(--pri)" onclick="printDraft()">چاپ / PDF</button><button class="btn alt" onclick="shareDraft()">ارسال فایل</button></div>
+  <div class="paper preport"><div class="band"></div><div class="top3"><span class="pd">${U('تاریخ: ')}${dv(p.date)}</span><h2>${esc(p.company||'—')}</h2><span class="pd"></span></div><h3>گزارش نتایج آزمایش‌های انجام‌شده</h3>
+  <table class="info hd"><colgroup><col style="width:9%"><col style="width:33%"><col style="width:9%"><col style="width:12%"><col style="width:9%"><col style="width:12%"><col style="width:7%"><col style="width:9%"></colgroup><tr>${kv('نام مالک',p.owner)}${kv('شماره کار',p.job)}${kv('نام گمانه',p.borehole)}${kv('سطح آب (m)',p.gwt)}</tr></table>
+  <div class="sec">آزمایش برش مستقیم (${S.length})</div>
+  ${S.length?`<table class="rd rep"><tr><th>#</th><th>نمونه</th><th>گمانه</th><th>${U('عمق (m)')}</th><th>${U('قالب (cm)')}</th><th>نوع نمونه</th><th>${U('γd (gr/cm³)')}</th><th>w %</th><th>${U('σn (kg/cm²)')}</th><th>${U('τ (kg/cm²)')}</th><th>${U('c (kg/cm²)')}</th><th>${U('φ (°)')}</th></tr>${sRows}</table>`:'<div class="hint2">آزمایش برشی ثبت نشده است.</div>'}
+  <div class="sec">آزمایش تحکیم (${C.length})</div>
+  ${C.length?`<table class="rd rep"><tr><th>#</th><th>نمونه</th><th>گمانه</th><th>${U('z (m)')}</th><th>نوع نمونه</th><th>${U('γd (gr/cm³)')}</th><th>w %</th><th>Gs</th><th>e₀</th><th>${U('p′o (kg/cm²)')}</th><th>${U('p′c (kg/cm²)')}</th><th>OCR</th><th>Cc</th><th>Cr</th></tr>${cRows}</table>`:'<div class="hint2">آزمایش تحکیمی ثبت نشده است.</div>'}
+  <div class="hint2">فقط نتایج «انجام آزمایش» (مقادیر واقعی) در این گزارش آمده است؛ پیش‌نویس‌های کنترلی وارد نمی‌شوند.</div></div>`}
+
+/* =================== boot =================== */
+load();render();
+try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){setTimeout(()=>toast('حافظهٔ مرورگر در دسترس نیست؛ داده‌ها فقط تا بستن صفحه می‌مانند. برنامه را از Safari یا آیکون صفحهٔ اصلی باز کنید'),800)}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
